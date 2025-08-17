@@ -159,6 +159,7 @@ export default defineConfig({
       },
       components: {
         LastUpdated: './src/components/LastUpdated.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
       },
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {
