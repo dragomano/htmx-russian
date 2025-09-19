@@ -7,17 +7,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astro-community/astro-embed-youtube": "^0.5.6",
-    "@astrojs/markdown-remark": "^6.3.5",
-    "@astrojs/sitemap": "^3.4.2",
-    "@astrojs/starlight": "^0.35.2",
-    "astro": "^5.12.8",
+    "@astro-community/astro-embed-youtube": "^0.5.7",
+    "@astrojs/markdown-remark": "^6.3.6",
+    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/starlight": "^0.36.0",
+    "astro": "^5.13.9",
     "rehype-autolink-headings": "^7.1.0",
-    "sharp": "^0.34.3",
-    "starlight-links-validator": "^0.17.0",
+    "sharp": "^0.34.4",
+    "starlight-links-validator": "^0.18.0",
     "starlight-package-managers": "^0.11.0",
     "starlight-showcases": "^0.3.0",
-    "starlight-sidebar-topics": "^0.6.0",
-    "starlight-theme-nova": "^0.9.3"
+    "starlight-sidebar-topics": "^0.6.1",
+    "starlight-theme-nova": "^0.9.5"
   }
 }
