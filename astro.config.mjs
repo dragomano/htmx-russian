@@ -142,6 +142,13 @@ export default defineConfig({
       description: 'Документация htmx на русском языке.',
       head: [
         {
+          tag: 'meta',
+          attrs: {
+            name: 'google-site-verification',
+            content: 'fq1A8llkn1XRVaPfBInN-TPoDtGsEUQmvEr3QVrEsyI',
+          },
+        },
+        {
           tag: 'script',
           content: `(function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
