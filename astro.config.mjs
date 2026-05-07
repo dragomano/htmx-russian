@@ -104,7 +104,7 @@ export default defineConfig({
               items: [
                 {
                   label: 'AJAX',
-                  autogenerate: { directory: 'ajax' },
+                  items: [{ autogenerate: { directory: 'ajax' } }],
                 },
               ],
             },
@@ -116,7 +116,7 @@ export default defineConfig({
               items: [
                 {
                   label: 'Список',
-                  autogenerate: { directory: 'attributes' },
+                  items: [{ autogenerate: { directory: 'attributes' } }],
                 },
               ],
             },
@@ -128,7 +128,7 @@ export default defineConfig({
               items: [
                 {
                   label: 'Методы',
-                  autogenerate: { directory: 'api' },
+                  items: [{ autogenerate: { directory: 'api' } }],
                 },
               ],
             },
