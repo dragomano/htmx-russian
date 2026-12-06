@@ -1,0 +1,12 @@
+---
+title: "htmx.config.extensions"
+origin: https://four.htmx.org/reference/config/htmx-config-extensions
+---
+
+Список разрешённых расширений. Значение по умолчанию — `""`.
+
+Перечислите через запятую имена из вызовов `htmx.registerExtension()`. Например, файл `hx-preload.js` регистрируется под именем `preload`. Пустая строка разрешает регистрацию всех расширений. Устанавливайте через `<meta name="htmx-config">` до загрузки htmx.
+
+```html
+<meta name="htmx-config" content='{"extensions":"preload,hx-pending"}'>
+```

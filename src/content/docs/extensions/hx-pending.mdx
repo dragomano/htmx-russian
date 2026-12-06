@@ -1,0 +1,29 @@
+---
+title: "hx-pending"
+origin: https://four.htmx.org/extensions/hx-pending
+description: "Временное содержимое запроса"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-pending.js"></script>
+```
+
+## Использование
+
+На время запроса расширение вставляет содержимое `<template>`. Укажите селектор шаблона в `hx-pending`. Пока сервер готовит ответ, шаблон может показать индикатор загрузки или предполагаемый результат операции.
+
+```html
+<ul id="messages"></ul>
+<template id="sending"><li>Отправка…</li></template>
+<form hx-post="/message" hx-target="#messages" hx-swap="append" hx-pending="#sending">
+  <input name="message" required>
+  <button>Отправить</button>
+</form>
+```
+
+Временные узлы удаляются при обработке результата. Для ответа с ошибкой настройте отдельную цель через [hx-status](/attributes/hx-status).

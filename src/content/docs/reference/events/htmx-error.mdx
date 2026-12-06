@@ -1,0 +1,14 @@
+---
+title: "htmx:error"
+origin: https://four.htmx.org/reference/events/htmx-error
+---
+
+Исключение в запросе или замене.
+
+`event.detail.error` содержит ошибку. Для исключений в запросе или замене доступен и контекст в `event.detail.ctx`. HTTP-ответы с кодом от `400` вызывают [htmx:response:error](/reference/events/htmx-response-error).
+
+```js
+document.body.addEventListener('htmx:error', (event) => {
+  console.error(event.detail.error);
+});
+```

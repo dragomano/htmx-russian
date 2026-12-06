@@ -1,23 +1,13 @@
 ---
-title: Свойство htmx.logger()
-description: Описание свойства htmx.logger() в htmx
-origin: https://htmx.org/api/#logger
+title: "htmx.logger в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.logger()
+  hidden: true
 ---
 
-Логгер, который htmx использует для записи информации.
+:::note[Переход с htmx 2]
+Свойство удалено из публичного API htmx 4. htmx 4 пишет в `console`. Подпишитесь на [события](/events), если нужно собирать собственную телеметрию.
+:::
 
-## Значение
-
-`func(elt, eventName, detail)` — функция, которая принимает элемент, имя события и детали события и записывает их в лог
-
-## Пример
-
-```js
-htmx.logger = function(elt, event, data) {
-  if (console) {
-    console.log("ИНФОРМАЦИЯ:", event, elt, data);
-  }
-}
-```
+[Руководство по переходу](/migration).

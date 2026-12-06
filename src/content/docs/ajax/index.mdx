@@ -1,30 +1,25 @@
 ---
-title: Введение
-description: AJAX в htmx
-origin: https://htmx.org/docs/#ajax
+title: "Введение"
+origin: https://four.htmx.org/docs/#issuing-requests--handling-responses
 tableOfContents: false
 sidebar:
   order: 1
 ---
 
-Суть htmx заключается в наборе атрибутов, которые позволяют вам отправлять AJAX-запросы непосредственно из HTML:
+htmx отправляет AJAX-запросы из HTML и обновляет отдельные области страницы.
 
-|               Атрибут               |                                      Описание |
-| :---------------------------------: | --------------------------------------------: |
-|    [hx-get](/attributes/hx-get/)    |    Отправляет `GET`-запрос по указанному URL. |
-|   [hx-post](/attributes/hx-post/)   |   Отправляет `POST`-запрос по указанному URL. |
-|    [hx-put](/attributes/hx-put/)    |    Отправляет `PUT`-запрос по указанному URL. |
-|  [hx-patch](/attributes/hx-patch/)  |  Отправляет `PATCH`-запрос по указанному URL. |
-| [hx-delete](/attributes/hx-delete/) | Отправляет `DELETE`-запрос по указанному URL. |
-
-Каждый из этих атрибутов принимает URL для отправки AJAX-запроса. Элемент отправит запрос указанного типа по заданному URL, когда он будет [активирован](/ajax/triggers/):
+| Атрибут | Метод |
+| --- | --- |
+| [hx-get](/attributes/hx-get) | `GET` |
+| [hx-post](/attributes/hx-post) | `POST` |
+| [hx-put](/attributes/hx-put) | `PUT` |
+| [hx-patch](/attributes/hx-patch) | `PATCH` |
+| [hx-delete](/attributes/hx-delete) | `DELETE` |
+| [hx-query](/attributes/hx-query) | `QUERY` |
 
 ```html
-<button hx-put="/messages">
-  Поместить в сообщения
-</button>
+<button hx-get="/messages" hx-target="#messages">Показать сообщения</button>
+<div id="messages"></div>
 ```
 
-Это говорит браузеру:
-
-> Когда пользователь нажимает на эту кнопку, отправь PUT-запрос по URL `/messages` и загрузи ответ в кнопку.
+Когда пользователь нажимает кнопку, htmx получает HTML с `/messages` и вставляет в `#messages`. Другие события выбираются через [триггеры](/ajax/triggers), способ вставки — через [hx-swap](/attributes/hx-swap). См. [Запросы и ответы](/requests).

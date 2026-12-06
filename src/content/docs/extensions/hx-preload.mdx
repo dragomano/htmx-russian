@@ -1,0 +1,24 @@
+---
+title: "hx-preload"
+origin: https://four.htmx.org/extensions/hx-preload
+description: "Предварительная загрузка"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-preload.js"></script>
+```
+
+## Использование
+
+Начинает загружать ответ до основного действия пользователя. На ссылке можно выбрать начало по наведению.
+
+```html
+<a href="/catalog" hx-boost="true" hx-preload="mouseover">Каталог</a>
+```
+
+Значение по умолчанию для пустого атрибута — `mousedown`. Можно указать имя собственного события. Используйте предзагрузку для безопасных запросов чтения. Для усиленных ссылок расширение может применять предзагрузку автоматически. Измените `preload.autoBoost` для отключения этой возможности.

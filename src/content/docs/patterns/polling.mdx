@@ -1,0 +1,15 @@
+---
+title: "Периодический опрос"
+origin: https://four.htmx.org/patterns/polling
+description: "Проверка состояния с заданным интервалом"
+---
+
+Укажите `every` в [hx-trigger](/attributes/hx-trigger). Для обновления текущего блока можно вернуть элемент с тем же `id` и применить `outerMorph`.
+
+```html
+<div id="service-status" hx-get="/status" hx-trigger="every 5s" hx-swap="outerMorph">
+  Проверяем состояние…
+</div>
+```
+
+Для остановки опроса верните элемент с тем же `id` без `hx-trigger` и `hx-get`. При `outerMorph` htmx обновит атрибуты элемента и остановит таймер. Для пропуска замены, пока содержимое остаётся прежним, используйте [hx-ptag](/extensions/hx-ptag).

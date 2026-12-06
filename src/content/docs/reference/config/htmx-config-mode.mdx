@@ -1,0 +1,12 @@
+---
+title: "htmx.config.mode"
+origin: https://four.htmx.org/reference/config/htmx-config-mode
+---
+
+Задаёт режим `fetch()`. Значение по умолчанию — `"same-origin"`.
+
+Для запросов к другому источнику используйте `cors` и настройте разрешения CORS на сервере. Браузер также принимает режим `no-cors`, в котором тело непрозрачного ответа недоступно JavaScript. Режим задаётся глобально через `htmx.config.mode`.
+
+```js
+htmx.config.mode = "cors";
+```

@@ -1,0 +1,27 @@
+---
+title: "hx-head"
+origin: https://four.htmx.org/extensions/hx-head
+description: "Обновление head"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-head.js"></script>
+```
+
+## Использование
+
+Позволяет применять ресурсы и метаданные из `<head>` HTML-ответа. `append` добавляет новые элементы, сохраняя текущие. `merge` приводит набор элементов к разметке ответа и повторно использует совпадающие элементы.
+
+```html
+<head hx-head="merge">
+  <title>Настройки</title>
+  <link rel="stylesheet" href="/settings.css">
+</head>
+```
+
+Размещайте `hx-head` в ответе сервера. Для навигации с частичной заменой согласуйте этот режим с форматом возвращаемой страницы.

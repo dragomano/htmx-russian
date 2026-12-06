@@ -1,0 +1,22 @@
+---
+title: "Веб-компоненты"
+origin: https://four.htmx.org/docs/#web-components
+---
+
+После создания DOM внутри пользовательского элемента вызовите [htmx.process()](/api/process) для корня компонента. Для Shadow DOM передайте `shadowRoot`.
+
+```js
+customElements.define('message-panel', class extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<button hx-get="/message" hx-target="#result">Загрузить</button>'
+      + '<div id="result"></div>';
+    htmx.process(root);
+  }
+});
+```
+
+## Цели за пределами Shadow DOM
+
+Обычный селектор внутри Shadow DOM ищет цель внутри того же корня. `hx-target="host"` выбирает сам пользовательский элемент, а `hx-target="global #result"` ищет `#result` в документе.

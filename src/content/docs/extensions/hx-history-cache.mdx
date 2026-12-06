@@ -1,0 +1,25 @@
+---
+title: "hx-history-cache"
+origin: https://four.htmx.org/extensions/hx-history-cache
+description: "Кэш истории в sessionStorage"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-history-cache.js"></script>
+```
+
+## Использование
+
+Сохраняет снимки страниц в `sessionStorage` и восстанавливает их при переходе назад или вперёд. При отсутствии снимка htmx запрашивает страницу заново. Чтобы исключить страницу из кэша истории, добавьте `hx-history="false"` на любой её элемент.
+
+```html
+<meta name="htmx-config"
+      content='{"historyCache":{"size":20,"refreshOnMiss":true}}'>
+```
+
+`size` задаёт максимальное число снимков, `refreshOnMiss` включает полную перезагрузку при отсутствии записи, а `swapStyle` задаёт стратегию восстановления (по умолчанию `outerSync`). В [htmax](/guides/htmax) включите расширение явно через `historyCache.disable:false`.

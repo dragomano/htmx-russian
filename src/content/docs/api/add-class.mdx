@@ -1,30 +1,13 @@
 ---
-title: Метод htmx.addClass()
-description: Описание метода htmx.addClass() в htmx
-origin: https://htmx.org/api/#addClass
+title: "htmx.addClass() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.addClass()
+  hidden: true
 ---
 
-Добавляет класс к заданному элементу.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Замените вызов на `element.classList.add()`.
+:::
 
-## Параметры
-
-* `elt` — элемент, к которому нужно добавить класс
-* `class` — класс для добавления
-
-или
-
-* `elt` — элемент, к которому нужно добавить класс
-* `class` — класс для добавления
-* `delay` — задержка (в миллисекундах) перед добавлением класса
-
-## Пример
-
-```js
-// добавляем класс 'myClass' к элементу с id 'demo'
-htmx.addClass(htmx.find('#demo'), 'myClass');
-
-// добавляем класс 'myClass' к элементу с id 'demo' через 1 секунду
-htmx.addClass(htmx.find('#demo'), 'myClass', 1000);
-```
+[Руководство по переходу](/migration).

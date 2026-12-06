@@ -1,25 +1,13 @@
 ---
-title: Метод htmx.defineExtension()
-description: Описание метода htmx.defineExtension() в htmx
-origin: https://htmx.org/api/#defineExtension
+title: "htmx.defineExtension() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.defineExtension()
+  hidden: true
 ---
 
-Определяет новое [расширение](https://htmx.org/extensions) htmx.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Используйте [htmx.registerExtension()](/api/register-extension) и [замените функции обратного вызова хуками событий](/guides/extension-htmx-4-migration-guide).
+:::
 
-## Параметры
-
-* `name` — имя расширения
-* `ext` — определение расширения
-
-## Пример
-
-```js
-// определяем простое расширение, которое записывает имена всех вызванных событий
-htmx.defineExtension("silly", {
-  onEvent : function(name, evt) {
-    console.log("Событие " + name + " сработало!")
-  }
-});
-```
+[Руководство по переходу](/migration).

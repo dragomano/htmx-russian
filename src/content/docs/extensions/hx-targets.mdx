@@ -1,0 +1,26 @@
+---
+title: "hx-targets"
+origin: https://four.htmx.org/extensions/hx-targets
+description: "Замена в нескольких целях"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-targets.js"></script>
+```
+
+## Использование
+
+`hx-targets` применяет один ответ ко всем элементам, соответствующим селектору.
+
+```html
+<button hx-get="/clock" hx-targets=".clock">Обновить время</button>
+<output class="clock"></output>
+<output class="clock"></output>
+```
+
+Используйте обычный CSS-селектор или расширенный синтаксис выбора. Для передачи значения потомкам укажите `hx-targets:inherited`. Если в каждую область нужен свой HTML, удобнее вернуть несколько [hx-partial](/reference/tags/hx-partial).

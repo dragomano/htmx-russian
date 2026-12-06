@@ -1,0 +1,22 @@
+---
+title: "Связанные списки"
+origin: https://four.htmx.org/patterns/linked-selects
+description: "Обновление списка по выбору в другом поле"
+---
+
+Первый список отправляет выбранное значение. Сервер возвращает только допустимые варианты второго списка.
+
+```html
+<label for="brand">Марка</label>
+<select id="brand" name="brand" hx-get="/models" hx-target="#model"
+        hx-sync="this:replace">
+  <option value="a">Марка A</option>
+  <option value="b">Марка B</option>
+</select>
+<label for="model">Модель</label>
+<select id="model" name="model">
+  <option value="">Выберите марку</option>
+</select>
+```
+
+`GET /models?brand=b` может вернуть `<option value="b1">Модель B1</option>`. При сохранении формы проверьте, что модель действительно относится к марке.

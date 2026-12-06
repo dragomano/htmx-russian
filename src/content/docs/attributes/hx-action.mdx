@@ -1,0 +1,17 @@
+---
+title: "hx-action"
+origin: https://four.htmx.org/reference/attributes/hx-action
+---
+
+Задаёт URL запроса отдельно от HTTP-метода. Метод можно указать через [hx-method](/attributes/hx-method) или взять из нативных атрибутов формы. Это позволяет сохранить работоспособность формы без JavaScript.
+
+```html
+<form action="/contacts" method="post" hx-action="/contacts/fragment"
+      hx-target="#contacts">
+  <input name="name" required>
+  <button>Добавить</button>
+</form>
+<div id="contacts"></div>
+```
+
+Для фиксированного метода и адреса обычно достаточно одного атрибута, например `hx-post="/contacts/fragment"`.

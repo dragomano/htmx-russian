@@ -1,0 +1,12 @@
+---
+title: "htmx.config.allowEmptySwapAfterOOB"
+origin: https://four.htmx.org/reference/config/htmx-config-allowEmptySwapAfterOOB
+---
+
+Пустая основная замена после внеплановых замен. Значение по умолчанию — `false`.
+
+Установите `true`, если основная цель должна обрабатываться и при ответе, состоящем только из OOB-элементов. Для отдельной цели, в том числе в ответе с `<hx-partial>`, настройте `swapEmpty` в [hx-swap](/attributes/hx-swap).
+
+```js
+htmx.config.allowEmptySwapAfterOOB = true;
+```

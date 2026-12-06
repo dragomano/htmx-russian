@@ -1,0 +1,10 @@
+---
+title: "hx-method"
+origin: https://four.htmx.org/reference/attributes/hx-method
+---
+
+Задаёт HTTP-метод запроса с [hx-action](/attributes/hx-action). Для методов ядра используйте `get`, `post`, `put`, `patch`, `delete` или `query` без учёта регистра. Атрибут имеет приоритет над `formmethod` и `method`. Если ни один атрибут не задаёт метод, htmx использует `GET`.
+
+```html
+<button hx-action="/profile" hx-method="patch">Обновить</button>
+```

@@ -1,0 +1,18 @@
+---
+title: "Удаление на месте"
+origin: https://four.htmx.org/patterns/delete-in-place
+description: "Удаление записи из текущего списка"
+---
+
+Назначьте целью строку, карточку или другой контейнер записи. В ответ на успешное удаление верните `200` с пустым телом.
+
+```html
+<li id="message-42">
+  Привет!
+  <button hx-delete="/messages/42" hx-target="closest li"
+          hx-swap="outerHTML" hx-status:4xx="swap:none"
+          hx-status:5xx="swap:none" hx-confirm="Удалить сообщение?">Удалить</button>
+</li>
+```
+
+При `204` htmx пропускает основную замену. Правила `hx-status` в примере сохраняют исходный элемент и при ошибке. Сервер может сообщить о ней через [HX-Trigger](/reference/headers/hx-trigger).

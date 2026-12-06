@@ -1,88 +1,52 @@
 ---
-title: Расширения
-description: Подробнее о расширениях в htmx
-origin: https://htmx.org/docs/#extensions
+title: "Расширения"
+origin: https://four.htmx.org/extensions
 ---
 
-HTMX предоставляет механизм [расширений](https://htmx.org/extensions/), который позволяет настраивать поведение библиотеки.
-Расширения [создаются на JavaScript](https://htmx.org/extensions/building) и затем подключаются через атрибут [`hx-ext`](/attributes/hx-ext).
-
-### Основные расширения
-
-Htmx включает несколько «базовых» расширений, поддерживаемых разработчиками библиотеки:
-
-* [head-support](https://htmx.org/extensions/head-support) — объединение содержимого тега `<head>` (стилей и др.) при HTMX-запросах
-* [htmx-1-compat](https://htmx.org/extensions/htmx-1-compat) — восстанавливает поведение и настройки HTMX 1.x
-* [idiomorph](https://htmx.org/extensions/idiomorph) — реализует стратегию замены контента `morph` через библиотеку Idiomorph
-* [preload](https://htmx.org/extensions/preload) — предзагрузка контента для повышения производительности
-* [response-targets](https://htmx.org/extensions/response-targets) — выбор элементов для обновления на основе HTTP-кодов ответа (например, `404`)
-* [sse](https://htmx.org/extensions/sse) — поддержка [событий, отправляемых сервером](https://developer.mozilla.org/ru/docs/Web/API/Server-sent_events/Using_server-sent_events)
-* [ws](https://htmx.org/extensions/ws) — работа с [WebSocket](https://developer.mozilla.org/ru/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications)
-
-Полный список доступных расширений представлен на странице [Расширения](https://htmx.org/extensions).
-
-### Установка расширений
-
-Самый быстрый способ подключить расширения HTMX, созданные сообществом — загрузить их через CDN. Важно всегда подключать основную библиотеку HTMX **перед** расширениями и [активировать расширение](#активация-расширений).
-
-Например, для использования расширения [response-targets](https://htmx.org/extensions/response-targets) добавьте в `<head>` следующий код:
+Расширения добавляют потоковые ответы, новые стратегии замены и реактивные привязки. Загрузите скрипт расширения после htmx. В htmx 4 расширения регистрируются при загрузке скрипта. Если нужен список разрешённых имён регистрации, задайте [htmx.config.extensions](/reference/config/htmx-config-extensions) до запуска.
 
 ```html wrap
-<head>
-  <script src="https://unpkg.com/htmx.org@2" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/htmx-ext-response-targets@2" integrity="sha384-T41oglUPvXLGBVyRdZsVRxNWnOOqCynaPubjUVjxhsjFTKrFJGEMm3/0KGmNQ+Pg" crossorigin="anonymous"></script>
-</head>
-<body hx-ext="extension-name">
-  ...
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-sse.js"></script>
 ```
 
-Неминифицированная версия также доступна по адресу `https://unpkg.com/htmx-ext-имя-расширения/dist/имя-расширения.js` (замените `имя-расширения` на название расширения).
+Часть расширений входит в сборку [htmax](/guides/htmax). Свои скрипты можно написать по [руководству по расширениям](/guides/extension-authoring-guide).
 
-Хотя подход с использованием CDN прост, стоит рассмотреть возможность [не использовать CDN в продакшене](https://blog.wesleyac.com/posts/why-not-javascript-cdn). Следующий по простоте способ установки расширений htmx — просто скопировать их в ваш проект. Скачайте расширение с `https://unpkg.com/htmx-ext-имя-расширения` (замените `имя-расширения` на имя нужного расширения), например, https://unpkg.com/htmx-ext-response-targets. Затем поместите его в соответствующую директорию вашего проекта и подключите там, где это необходимо, с помощью тега `<script>`.
+## Потоковый HTML
 
-Для сборок в стиле npm вы можете установить расширения htmx через [npm](https://www.npmjs.com/) (замените `имя-расширения` на имя нужного расширения):
+- [hx-sse](/extensions/hx-sse) — события, отправляемые сервером.
+- [hx-ws](/extensions/hx-ws) — обмен по websocket.
+- [hx-multipart](/extensions/hx-multipart) — ответ multipart/mixed.
 
-```shell
-npm install htmx-ext-extension-name
-```
+## Интерфейс
 
-После установки вам потребуется использовать соответствующие инструменты для сборки `node_modules/htmx-ext-имя-расширения/dist/имя-расширения.js` (или `.min.js`). Например, вы можете собрать расширение вместе с основной библиотекой htmx из `node_modules/htmx.org/dist/htmx.js` и вашим проектно-специфичным кодом.
+- [hx-live](/extensions/hx-live) — реактивные привязки.
+- [hx-pending](/extensions/hx-pending) — временное содержимое запроса.
+- [hx-browser-indicator](/extensions/hx-browser-indicator) — индикатор загрузки вкладки.
+- [hx-prompt](/extensions/hx-prompt) — ввод перед запросом.
 
-Если вы используете сборщик для управления JavaScript-кодом (например, Webpack, Rollup):
-- Установите `htmx.org` и `htmx-ext-имя-расширения` через npm (замените `имя-расширения` на имя нужного расширения)
-- Импортируйте оба пакета в ваш `index.js`:
+## Производительность
 
-```js
-import `htmx.org`;
-import `htmx-ext-имя-расширения`; // замените `имя-расширения` на имя нужного расширения
-```
+- [hx-preload](/extensions/hx-preload) — предварительная загрузка.
+- [hx-ptag](/extensions/hx-ptag) — пропуск неизменившихся ответов при опросе.
+- [hx-history-cache](/extensions/hx-history-cache) — кэш истории в sessionstorage.
 
-:::note
-[Idiomorph](https://htmx.org/extensions/idiomorph) не следует соглашению об именовании расширений htmx. Используйте `idiomorph` вместо `htmx-ext-idiomorph`. Например: `https://unpkg.com/idiomorph` или `npm install idiomorph`.
-:::
+## Замены
 
-:::note
-Расширения сообщества, размещённые вне этого репозитория, могут иметь другие инструкции по установке. Пожалуйста, проверьте соответствующий репозиторий для получения руководства по настройке.
-:::
+- [hx-head](/extensions/hx-head) — обновление head.
+- [hx-upsert](/extensions/hx-upsert) — обновление по идентификатору и вставка новых элементов.
+- [hx-targets](/extensions/hx-targets) — замена в нескольких целях.
+- [hx-download](/extensions/hx-download) — скачивание файлов.
 
-### Активация расширений
+## Совместимость
 
-Чтобы включить расширение, добавьте атрибут `hx-ext="имя-расширения"` к тегу `<body>` или другому HTML-элементу (замените `имя-расширения` на название нужного расширения). Расширение будет применено ко всем дочерним элементам.
+- [htmx-2-compat](/extensions/htmx-2-compat) — совместимость с htmx 2.
+- [hx-alpine-compat](/extensions/hx-alpine-compat) — совместимость с alpine.js.
 
-Следующий пример показывает, как активировать расширение [response-targets](https://htmx.org/extensions/response-targets), позволяющее указывать разные целевые элементы для замены в зависимости от HTTP-кода ответа:
+## Безопасность
 
-```html
-<body hx-ext="response-targets">
-  ...
-  <button hx-post="/register" hx-target="#response-div" hx-target-404="#not-found">
-      Зарегистрироваться!
-  </button>
-  <div id="response-div"></div>
-  <div id="not-found"></div>
-  ...
-</body>
-```
+- [hx-csp](/extensions/hx-csp) — интеграция со строгой csp.
 
-### Создание расширений
+## Расширения сообщества
 
-Если вы хотите создать собственное расширение для HTMX, ознакомьтесь с [документацией по разработке расширений](https://htmx.org/extensions/building).
+[Сторонние расширения](/extensions/community) публикуются отдельно.

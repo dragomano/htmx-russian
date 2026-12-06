@@ -1,0 +1,20 @@
+---
+title: "Диалоговые окна"
+origin: https://four.htmx.org/patterns/dialogs
+description: "Загрузка содержимого в элемент dialog"
+---
+
+Используйте нативный `<dialog>` и заполняйте его по запросу. Открывайте окно после вставки содержимого.
+
+```html
+<button hx-get="/help/fragment" hx-target="#dialog-body"
+        hx-on="htmx:after:swap -> document.querySelector('#help-dialog').showModal()">
+  Помощь
+</button>
+<dialog id="help-dialog" aria-label="Помощь">
+  <div id="dialog-body"></div>
+  <form method="dialog"><button>Закрыть</button></form>
+</dialog>
+```
+
+Возвращайте содержимое `#dialog-body`. `showModal()` переводит фокус в диалог и поддерживает закрытие клавишей Escape.

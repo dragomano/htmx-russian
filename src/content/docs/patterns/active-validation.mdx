@@ -1,0 +1,21 @@
+---
+title: "Проверка при вводе"
+origin: https://four.htmx.org/patterns/active-validation
+description: "Серверная проверка отдельного поля"
+---
+
+Проверяйте введённое значение после паузы. Направьте ответ в область сообщения. При отправке всей формы отменяйте текущую проверку поля.
+
+```html
+<form hx-post="/register">
+  <label>Имя
+    <input name="username" required aria-describedby="username-result"
+           hx-post="/validate/username" hx-trigger="input changed delay:300ms"
+           hx-target="#username-result" hx-sync="closest form:abort">
+  </label>
+  <span id="username-result" role="status"></span>
+  <button>Зарегистрироваться</button>
+</form>
+```
+
+Проверьте имя повторно при регистрации. Предварительный запрос показывает обратную связь, а состояние на сервере может измениться между запросами.

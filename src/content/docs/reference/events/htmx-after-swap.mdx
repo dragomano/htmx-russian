@@ -1,0 +1,14 @@
+---
+title: "htmx:after:swap"
+origin: https://four.htmx.org/reference/events/htmx-after-swap
+---
+
+После обновления DOM.
+
+В `event.detail.ctx.target` доступна цель основной замены. Событие отправляется на элементе-источнике. Если он удалён, htmx может отправить событие на целевом элементе, который остался в DOM, или на `document`. Стабилизацию каждого участка можно отследить по [htmx:after:settle](/reference/events/htmx-after-settle).
+
+```js
+document.body.addEventListener('htmx:after:swap', (event) => {
+  console.debug(event.detail.ctx.target);
+});
+```

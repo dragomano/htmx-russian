@@ -1,0 +1,24 @@
+---
+title: "hx-prompt"
+origin: https://four.htmx.org/extensions/hx-prompt
+description: "Ввод перед запросом"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-prompt.js"></script>
+```
+
+## Использование
+
+Вызывает `window.prompt()` перед отправкой запроса. При отмене запрос не отправляется. Ответ, в том числе пустой, доступен через `event.detail.prompt` в отменяемом событии `htmx:prompt`. Расширение передаёт принятое значение в заголовке `HX-Prompt`.
+
+```html
+<button hx-delete="/notes/42" hx-prompt="Причина удаления?">Удалить</button>
+```
+
+Для общей настройки используйте `hx-prompt:inherited`. В htmx 4 этот атрибут требует отдельного скрипта расширения.

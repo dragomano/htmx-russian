@@ -1,15 +1,15 @@
 ---
 title: Атрибут hx-encoding
-description: Атрибут `hx-encoding` в htmx позволяет изменить кодировку запроса с обычной `application/x-www-form-urlencoded` на `multipart/form-data`, обычно для поддержки загрузки файлов в AJAX-запросе.
-origin: https://htmx.org/attributes/hx-encoding/
+description: Включает отправку тела запроса в формате multipart/form-data.
+origin: https://four.htmx.org/reference/attributes/hx-encoding/
 sidebar:
   label: hx-encoding
 ---
 
-Атрибут `hx-encoding` позволяет вам изменить кодировку запроса с обычной `application/x-www-form-urlencoded` на `multipart/form-data`, обычно для поддержки загрузки файлов в AJAX-запросе.
+`hx-encoding="multipart/form-data"` меняет формат тела запроса с `application/x-www-form-urlencoded` на `multipart/form-data`. Указывайте его, чтобы отправить выбранные файлы вместе с остальными данными формы.
 
-Значение этого атрибута должно быть `multipart/form-data`.
+Браузер сформирует заголовок `Content-Type` и укажет в нём границу частей. См. [пример загрузки файлов](/patterns/file-upload).
 
 ## Примечание
 
-* `hx-encoding` наследуется и может быть размещён на родительском элементе.
+* Для передачи родительского значения потомкам укажите `hx-encoding:inherited`.

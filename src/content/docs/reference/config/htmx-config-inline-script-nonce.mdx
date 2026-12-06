@@ -1,0 +1,12 @@
+---
+title: "htmx.config.inlineScriptNonce"
+origin: https://four.htmx.org/reference/config/htmx-config-inlineScriptNonce
+---
+
+Значение nonce для встроенных скриптов. Значение по умолчанию — `undefined`.
+
+htmx присваивает это значение скриптам, создаваемым при разборе HTML-ответа. Оно должно совпадать с nonce в действующей политике CSP страницы, в которую вставляется ответ. Сервер генерирует новое значение для каждой полной загрузки страницы.
+
+```html
+<meta name="htmx-config" content='{"inlineScriptNonce":"пример-значения-от-сервера"}'>
+```

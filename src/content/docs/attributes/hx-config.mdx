@@ -1,0 +1,24 @@
+---
+title: "hx-config"
+origin: https://four.htmx.org/reference/attributes/hx-config
+---
+
+Настраивает один запрос. Значение записывается в формате [HCON](/guides/hcon-guide) или JSON.
+
+```html
+<button hx-post="/export" hx-config="timeout:30s cache:no-cache">
+  Создать экспорт
+</button>
+```
+
+| Ключ | Назначение |
+| --- | --- |
+| `timeout` | Тайм-аут в миллисекундах или с единицей времени, например `5s`. |
+| `credentials` | `omit`, `same-origin` или `include`. |
+| `cache` | Режим кэша Fetch, например `no-cache`. |
+| `redirect` | `follow`, `error` или `manual`. |
+| `referrer` | Адрес источника или `no-referrer`. |
+| `integrity` | Контрольное значение целостности ресурса. |
+| `validate` | Управление валидацией формы. |
+
+Режим запроса задаётся глобально через [htmx.config.mode](/reference/config/htmx-config-mode). Чтобы передать настройки потомкам, используйте `hx-config:inherited`, а для дополнения — `hx-config:append`.

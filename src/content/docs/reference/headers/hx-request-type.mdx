@@ -1,0 +1,12 @@
+---
+title: "HX-Request-Type"
+origin: https://four.htmx.org/reference/headers/HX-Request-Type
+---
+
+Заголовок запроса. Указывает объём ожидаемого ответа.
+
+`partial` запрашивает HTML-фрагмент. `full` означает полную страницу, например при восстановлении истории или при выборке через `hx-select`. Добавьте `Vary: HX-Request-Type`, если сервер различает эти варианты.
+
+```http
+HX-Request-Type: partial
+```

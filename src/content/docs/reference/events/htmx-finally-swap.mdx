@@ -1,0 +1,14 @@
+---
+title: "htmx:finally:swap"
+origin: https://four.htmx.org/reference/events/htmx-finally-swap
+---
+
+Окончание жизненного цикла замены.
+
+Подходит для действий, которые требуются после завершения замены. Контекст доступен в `event.detail.ctx`.
+
+```js
+document.body.addEventListener('htmx:finally:swap', (event) => {
+  console.debug(event.detail.ctx);
+});
+```

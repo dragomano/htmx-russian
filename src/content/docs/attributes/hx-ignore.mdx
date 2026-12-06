@@ -1,0 +1,14 @@
+---
+title: "hx-ignore"
+origin: https://four.htmx.org/reference/attributes/hx-ignore
+---
+
+Исключает элемент и его поддерево из обработки htmx. Размещайте атрибут в доверенном шаблоне вокруг области, где атрибуты htmx должны игнорироваться.
+
+```html
+<section hx-ignore>
+  <button hx-get="/sample">Пример кнопки</button>
+</section>
+```
+
+Этот атрибут заменяет прежний `hx-disable` из htmx 2. Он дополняет [экранирование и очистку HTML](/security), которые нужны для пользовательского контента.

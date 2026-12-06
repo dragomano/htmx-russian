@@ -1,0 +1,16 @@
+---
+title: "Бесконечная прокрутка"
+origin: https://four.htmx.org/patterns/infinite-scroll
+description: "Подгрузка при появлении последнего элемента"
+---
+
+Используйте служебный элемент внизу списка. `intersect once` запускает запрос один раз, когда этот элемент входит в область наблюдения.
+
+```html
+<div id="feed">
+  <article>Последняя загруженная запись</article>
+  <div hx-get="/feed?page=2" hx-trigger="intersect once" hx-swap="outerHTML"></div>
+</div>
+```
+
+Ответ содержит новые записи и следующий служебный элемент. На последней странице служебный элемент можно опустить. Для прокрутки в отдельном контейнере укажите `root` в [hx-trigger](/attributes/hx-trigger).

@@ -1,0 +1,14 @@
+---
+title: "htmx:before:request"
+origin: https://four.htmx.org/reference/events/htmx-before-request
+---
+
+Перед вызовом fetch().
+
+`event.detail.ctx.request` содержит подготовленные параметры. Вызов `event.preventDefault()` отменяет отправку.
+
+```js
+document.body.addEventListener('htmx:before:request', (event) => {
+  console.debug(event.detail.ctx.request.action);
+});
+```

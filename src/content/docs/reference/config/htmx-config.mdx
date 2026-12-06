@@ -1,0 +1,14 @@
+---
+title: "htmx.config"
+origin: https://four.htmx.org/reference/config/htmx-config
+---
+
+Глобальный объект конфигурации htmx. См. [список параметров](/reference/config).
+
+В `<head>` до скрипта htmx можно указать JSON или [HCON](/guides/hcon-guide).
+
+```html
+<meta name="htmx-config" content='{"defaultTimeout":15000,"logAll":true}'>
+```
+
+Параметры, которые htmx читает при запуске, задавайте через этот тег. Большинство остальных можно менять через `htmx.config` во время работы.

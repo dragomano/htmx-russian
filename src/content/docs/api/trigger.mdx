@@ -1,22 +1,14 @@
 ---
-title: Метод htmx.trigger()
-description: Описание метода htmx.trigger() в htmx
-origin: https://htmx.org/api/#trigger
-sidebar:
-  label: htmx.trigger()
+title: "htmx.trigger()"
+origin: https://four.htmx.org/reference/methods/htmx-trigger
 ---
 
-Вызывает заданное событие на элементе.
+Отправляет пользовательское событие.
 
-## Параметры
-
-* `elt` — элемент, на котором нужно вызвать событие
-* `name` — имя события, которое нужно вызвать
-* `detail` — детали события
+Сигнатура `htmx.trigger(element, eventName, detail, bubbles)` принимает элемент или селектор, имя и необязательные данные. Передайте `false` четвёртым аргументом, если событие не должно всплывать.
 
 ## Пример
 
 ```js
-// вызываем событие myEvent на #tab2 с ответом 42
-htmx.trigger("#tab2", "myEvent", {answer:42});
+htmx.trigger('#results', 'results-updated', { count: 3 });
 ```

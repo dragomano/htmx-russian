@@ -1,0 +1,24 @@
+---
+title: "hx-download"
+origin: https://four.htmx.org/extensions/hx-download
+description: "Скачивание файлов"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-download.js"></script>
+```
+
+## Использование
+
+Расширение сохраняет ответ как файл через `hx-swap="download"`. Оно также распознаёт `Content-Disposition: attachment`. Заголовок `HX-Download` может указать URL отдельной загрузки, оставив HTML текущего ответа для обычной замены.
+
+```html
+<button hx-get="/files/report.pdf" hx-swap="download">Скачать отчёт</button>
+```
+
+Задайте имя файла в `Content-Disposition` на сервере. События расширения позволяют показать прогресс получения ответа.

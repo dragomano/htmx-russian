@@ -1,0 +1,27 @@
+---
+title: "hx-live"
+origin: https://four.htmx.org/extensions/hx-live
+description: "Реактивные привязки"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-live.js"></script>
+```
+
+## Использование
+
+Расширение добавляет локальное состояние поверх DOM. `data` предоставляет доступ к значениям `data-*`, а атрибуты-привязки обновляют текст, классы и другие свойства.
+
+```html
+<div data-count="0">
+  <button hx-on="click -> data.count++">Прибавить</button>
+  <output :text="data.count">0</output>
+</div>
+```
+
+Для выбора элементов из обработчика доступен `q()`, включая направленные селекторы. О жизненном цикле привязок, совместном состоянии и асинхронном коде см. [руководство hx-live](/guides/hx-live-guide).

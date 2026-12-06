@@ -1,0 +1,18 @@
+---
+title: "Загрузка файлов"
+origin: https://four.htmx.org/patterns/file-upload
+description: "Передача файла и вывод результата"
+---
+
+Форма отправляет файл в `multipart/form-data`. Направьте ответ в отдельную область, чтобы сообщение о валидации не сбрасывало выбранный файл.
+
+```html
+<form hx-post="/upload" hx-encoding="multipart/form-data"
+      hx-target="#upload-result" hx-disable="find button">
+  <label>Файл <input type="file" name="file" required></label>
+  <button>Загрузить</button>
+</form>
+<div id="upload-result" role="status"></div>
+```
+
+Сервер проверяет размер и тип и возвращает сообщение об успехе или ошибке. `fetch()` в htmx 4 не сообщает прогресс передачи файла. Если нужно показать обработку уже принятого файла, используйте отдельный [опрос](/patterns/progress-bar).

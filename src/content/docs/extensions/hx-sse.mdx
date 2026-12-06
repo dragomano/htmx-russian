@@ -1,0 +1,37 @@
+---
+title: "hx-sse"
+origin: https://four.htmx.org/extensions/hx-sse
+description: "События, отправляемые сервером"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-sse.js"></script>
+```
+
+## Использование
+
+Подключите расширение для обработки ответов `text/event-stream`. Обычный запрос htmx может вернуть конечный поток. Для постоянного подключения используйте `hx-sse:connect`.
+
+```html
+<div hx-sse:connect="/events" hx-sse:close="done"
+     hx-target="#log" hx-swap="append"></div>
+<div id="log" role="log"></div>
+```
+
+```text
+id: 42
+data: <p>Получено обновление</p>
+
+event: done
+data: {}
+
+```
+
+Сервер отделяет сообщения SSE пустой строкой. htmx применяет HTML из поля `data` с обычными правилами замены, в том числе обрабатывает `<hx-partial>`. При повторном подключении расширение может передать `Last-Event-ID`, чтобы сервер отправил пропущенные сообщения.
+
+При миграции замените `sse-connect` и `sse-close` на `hx-sse:connect` и `hx-sse:close`. Обновите скрипт расширения и проверьте маршрутизацию именованных событий по [разделу о клиентских событиях SSE](https://four.htmx.org/extensions/hx-sse/#trigger-client-events).

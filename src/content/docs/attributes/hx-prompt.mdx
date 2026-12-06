@@ -1,21 +1,13 @@
 ---
-title: Атрибут hx-prompt
-description: Атрибут `hx-prompt` в htmx отображает диалоговое окно с запросом перед отправкой запроса. Введённое пользователем значение будет включено в заголовок `HX-Prompt` запроса.
-origin: https://htmx.org/attributes/hx-prompt/
+title: "hx-prompt в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#attributes
+topic: attributes
 sidebar:
-  label: hx-prompt
+  hidden: true
 ---
 
-С помощью атрибута `hx-prompt` вы можете показать пользователю запрос на ввод перед выполнением действия. Значение, введенное в ответ на этот запрос, будет включено в заголовок `HX-Prompt`.
+:::note[Переход с htmx 2]
+В ядре htmx 4 этот атрибут удалён. Подключите [расширение hx-prompt](/extensions/hx-prompt), чтобы использовать этот атрибут.
+:::
 
-Вот пример:
-
-```html
-<button hx-delete="/account" hx-prompt="Введите имя аккаунта для подтверждения удаления">
-  Удалить мою учётку
-</button>
-```
-
-## Примечание
-
-* `hx-prompt` наследуется и может быть размещён на родительском элементе.
+[Руководство по переходу](/migration).

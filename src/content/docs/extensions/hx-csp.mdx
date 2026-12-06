@@ -1,0 +1,26 @@
+---
+title: "hx-csp"
+origin: https://four.htmx.org/extensions/hx-csp
+description: "Интеграция со строгой CSP"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script nonce="NONCE_ОТ_СЕРВЕРА"
+        src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script nonce="NONCE_ОТ_СЕРВЕРА"
+        src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-csp.js"></script>
+```
+
+## Использование
+
+Расширение проверяет доверенную разметку htmx по nonce — одноразовому значению в политике безопасности контента (CSP). Сервер генерирует его, указывает в директиве `script-src` заголовка `Content-Security-Policy` и проставляет в `hx-nonce` на элементах с атрибутами htmx. Расширение считывает nonce страницы из первого `<script nonce="…">`.
+
+```html
+<button hx-post="/save" hx-nonce="NONCE_ОТ_СЕРВЕРА">Сохранить</button>
+```
+
+Для каждого HTML-ответа с того же источника сгенерируйте новый nonce и передайте его в заголовке `Content-Security-Policy` и в атрибутах `hx-nonce` фрагмента. Перед разбором HTML расширение заменит nonce ответа на nonce открытой страницы. Расширение также поддерживает Trusted Types и выполнение inline-выражений через `safeEval:true`. Экранируйте пользовательские данные при подстановке в разметку. См. [Безопасность](/security).

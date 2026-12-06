@@ -1,33 +1,13 @@
 ---
-title: Атрибут hx-request
-description: Атрибут `hx-request` в htmx позволяет настроить таймаут запроса, будет ли запрос отправлять учётные данные и будет ли запрос включать заголовки.
-origin: https://htmx.org/attributes/hx-request/
+title: "hx-request в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#attributes
+topic: attributes
 sidebar:
-  label: hx-request
+  hidden: true
 ---
 
-Атрибут `hx-request` позволяет настроить различные аспекты запроса с помощью следующих параметров:
+:::note[Переход с htmx 2]
+В ядре htmx 4 этот атрибут удалён. Используйте [hx-config](/attributes/hx-config). Сверьте ключи с параметрами Fetch.
+:::
 
-* `timeout` — таймаут запроса в миллисекундах
-* `credentials` — будет ли запрос отправлять учётные данные
-* `noHeaders` — удаляет все заголовки из запроса
-
-Эти параметры задаются с использованием JSON-подобного синтаксиса:
-
-```html
-<div ... hx-request='{"timeout":100}'>
-  ...
-</div>
-```
-
-Для динамического вычисления значений можно добавить префикс `javascript:` или `js:`:
-
-```html
-<div ... hx-request='js: timeout:getTimeoutSetting() '>
-  ...
-</div>
-```
-
-## Примечание
-
-* `hx-request` наследуется с объединением (merge-inherited) и может быть указан на родительском элементе.
+[Руководство по переходу](/migration).

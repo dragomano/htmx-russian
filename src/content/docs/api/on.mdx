@@ -1,35 +1,17 @@
 ---
-title: Метод htmx.on()
-description: Описание метода htmx.on() в htmx
-origin: https://htmx.org/api/#on
-sidebar:
-  label: htmx.on()
+title: "htmx.on()"
+origin: https://four.htmx.org/reference/methods/htmx-on
 ---
 
-Добавляет слушатель события к элементу.
+Подписывается на событие.
 
-## Параметры
-
-* `eventName` — имя события для добавления слушателя
-* `listener` — слушатель для добавления
-* `options` — объект [options](https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener#options) (или логическое значение [useCapture](https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener#usecapture)), который можно добавить к слушателю события (необязательно)
-
-или
-
-* `target` — элемент для добавления слушателя
-* `eventName` — имя события для добавления слушателя
-* `listener` — слушатель для добавления
-* `options` — объект [options](https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener#options) (или логическое значение [useCapture](https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener#usecapture)), который можно добавить к слушателю события (необязательно)
+В двухаргументном варианте `htmx.on(eventName, callback)` подписка действует на `document`. В трёхаргументном варианте первый аргумент — элемент или селектор. Возвращаемый обработчик можно передать в `removeEventListener()`.
 
 ## Пример
 
-```js wrap
-// добавляем слушатель клика для элемента body
-var myEventListener = htmx.on("click", function(evt) { console.log(evt); });
-
-// добавляем слушатель клика для указанного div
-var myEventListener = htmx.on("#my-div", "click", function(evt) { console.log(evt); });
-
-// добавляем слушатель клика для указанного div, который должен быть вызван только один раз
-var myEventListener = htmx.on("#my-div", "click", function(evt) { console.log(evt); }, { once: true });
+```js
+const onSwap = htmx.on('#save', 'htmx:after:swap', (event) => {
+  console.debug(event.detail.ctx.target);
+});
+document.querySelector('#save').removeEventListener('htmx:after:swap', onSwap);
 ```

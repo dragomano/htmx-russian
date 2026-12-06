@@ -1,0 +1,18 @@
+---
+title: "Сброс формы после отправки"
+origin: https://four.htmx.org/patterns/reset-on-submit
+description: "Очистка полей после успешного ответа"
+---
+
+Используйте событие `htmx:after:request`. Свойство `event.detail.ctx.response.raw.ok` показывает, что сервер ответил с кодом `2xx`. При ошибке введённый текст остаётся в форме.
+
+```html
+<form hx-post="/messages" hx-target="#messages" hx-swap="append"
+      hx-on="htmx:after:request -> if (event.detail.ctx.response.raw.ok) this.reset()">
+  <input name="message" required>
+  <button>Отправить</button>
+</form>
+<div id="messages" role="log"></div>
+```
+
+Успешный ответ содержит HTML нового сообщения. Для ошибок можно переопределить цель через [hx-status](/attributes/hx-status).

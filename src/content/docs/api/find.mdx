@@ -1,28 +1,15 @@
 ---
-title: Метод htmx.find()
-description: Описание метода htmx.find() в htmx
-origin: https://htmx.org/api/#find
-sidebar:
-  label: htmx.find()
+title: "htmx.find()"
+origin: https://four.htmx.org/reference/methods/htmx-find
 ---
 
-Находит элемент, соответствующий селектору.
+Возвращает первый элемент по CSS-селектору.
 
-## Параметры
-
-* `selector` — селектор для поиска
-
-или
-
-* `elt` — корневой элемент, в котором следует искать совпадающий элемент, включая его
-* `selector` — селектор для поиска
+`htmx.find(selector)` ищет от документа. `htmx.find(element, selector)` ограничивает поиск потомками переданного элемента.
 
 ## Пример
 
 ```js
-// ищем div с id my-div
-var div = htmx.find("#my-div")
-
-// ищем div с id another-div внутри этого div
-var anotherDiv = htmx.find(div, "#another-div")
+const results = htmx.find('#results');
+const firstItem = htmx.find(results, 'li');
 ```

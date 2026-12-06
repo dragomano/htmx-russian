@@ -1,0 +1,14 @@
+---
+title: "hx-query"
+origin: https://four.htmx.org/reference/attributes/hx-query
+---
+
+Отправляет запрос `QUERY`. Это безопасный идемпотентный HTTP-метод для выборок, параметры которых передаются в теле запроса. Проверьте поддержку метода сервером и промежуточными прокси.
+
+```html
+<form hx-query="/catalog/search" hx-target="#results">
+  <input type="search" name="q">
+  <button>Найти</button>
+</form>
+<div id="results"></div>
+```

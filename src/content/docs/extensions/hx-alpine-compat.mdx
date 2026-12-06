@@ -1,0 +1,20 @@
+---
+title: "hx-alpine-compat"
+origin: https://four.htmx.org/extensions/hx-alpine-compat
+description: "Совместимость с Alpine.js"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-alpine-compat.js"></script>
+```
+
+## Использование
+
+Расширение согласует обработку новых узлов htmx с Alpine.js. При морфинге оно помогает сохранить состояние компонентов и учитывать привязки Alpine.
+
+После ядра htmx загрузите `hx-alpine-compat.js`, затем подключите Alpine.js с атрибутом `defer`. Расширение откладывает обработку изменений DOM средствами Alpine до стабилизации. Вместе с [hx-history-cache](/extensions/hx-history-cache) оно также сохраняет и восстанавливает состояние `x-data` при переходах по истории браузера.

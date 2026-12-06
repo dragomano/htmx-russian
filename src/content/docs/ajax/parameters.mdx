@@ -1,33 +1,41 @@
 ---
-title: Параметры
-description: Подробнее об AJAX параметрах в htmx
-origin: https://htmx.org/docs/#parameters
-sidebar:
-  order: 9
+title: "Формы и параметры"
+origin: https://four.htmx.org/docs/#forms
 ---
 
-По умолчанию элемент, который вызывает запрос, будет включать свое значение, если оно есть. Если элемент является формой, он будет включать значения всех полей ввода внутри нее.
+htmx собирает значения именованных полей. `GET` и `DELETE` передают их в строке запроса. Если запрос отправляет сама форма, htmx собирает её поля. Для запросов `GET` и `DELETE` с дочернего элемента включайте поля окружающей формы явно через [hx-include](/attributes/hx-include). Для `POST`, `PUT`, `PATCH` и `QUERY` htmx передаёт поля связанной формы в теле запроса.
 
-Как и в HTML-формах, атрибут `name` поля ввода используется в качестве имени параметра в запросе, который отправляет htmx.
+```html
+<form hx-post="/contacts" hx-target="#messages">
+  <label>Имя <input name="name" required></label>
+  <button name="intent" value="save">Сохранить</button>
+</form>
+<div id="messages" role="status"></div>
+```
 
-Кроме того, если элемент вызывает запрос, отличный от `GET`, значения всех полей ввода ближайшей обёртывающей формы будут включены.
+[hx-vals](/attributes/hx-vals) добавляет или переопределяет значения. Чтобы исключить имя перед отправкой, измените `FormData` в [htmx:config:request](/reference/events/htmx-config-request).
 
-Если вы хотите включить значения других элементов, вы можете использовать атрибут [hx-include](/attributes/hx-include/) с CSS-селектором всех элементов, значения которых вы хотите включить в запрос.
-
-Если вы хотите исключить некоторые параметры, вы можете использовать атрибут [hx-params](/attributes/hx-params/).
-
-Наконец, если вы хотите программно изменить параметры, вы можете использовать событие [htmx:configRequest](https://htmx.org/events/#htmx:configRequest).
+```js
+document.body.addEventListener('htmx:config:request', (event) => {
+  if (event.detail.ctx.sourceElement.matches('#search-form')) {
+    event.detail.ctx.request.body.delete('local-filter');
+  }
+});
+```
 
 ## Загрузка файлов
 
-Если вы хотите загружать файлы через запрос htmx, вы можете установить атрибут [hx-encoding](/attributes/hx-encoding/) в значение `multipart/form-data`. Это позволит использовать объект `FormData` для отправки запроса, который правильно включит файл в запрос.
+Укажите [hx-encoding](/attributes/hx-encoding) со значением `multipart/form-data` и добавьте поле `type="file"` с именем.
 
-Обратите внимание, что в зависимости от вашей серверной технологии вам может потребоваться обрабатывать запросы с таким типом содержимого тела совершенно иначе.
+```html
+<form hx-post="/uploads" hx-encoding="multipart/form-data">
+  <input type="file" name="attachment" required>
+  <button>Загрузить</button>
+</form>
+```
 
-Также стоит отметить, что htmx периодически генерирует событие `htmx:xhr:progress` на основе стандартного события `progress` во время загрузки, к которому вы можете подключиться, чтобы показать прогресс загрузки.
+В htmx 4 запросы используют `fetch()`. Старое событие `htmx:xhr:progress` недоступно. Ход обработки файла на сервере можно показать отдельными обновлениями интерфейса. См. [пример загрузки файлов](/patterns/file-upload).
 
-Смотрите раздел [примеров](https://htmx.org/examples/) для более сложных шаблонов форм, включая [индикаторы прогресса](https://htmx.org/examples/file-upload/) и [обработку ошибок](https://htmx.org/examples/file-upload-input/).
+## Валидация
 
-## Дополнительные значения
-
-Вы можете включить дополнительные значения в запрос, используя атрибуты [hx-vals](/attributes/hx-vals/) (пары имя-выражение в формате JSON) и [hx-vars](/attributes/hx-vars/) (пары имя-выражение, разделённые запятыми, которые вычисляются динамически).
+Используйте [ограничения формы](/validation) для проверки в браузере. Сервер может вернуть HTML с сообщениями об ошибках и статусом `422`.

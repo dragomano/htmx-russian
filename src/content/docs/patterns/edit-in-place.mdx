@@ -1,0 +1,27 @@
+---
+title: "Редактирование на месте"
+origin: https://four.htmx.org/patterns/edit-in-place
+description: "Замена карточки формой и обратно"
+---
+
+Кнопка «Редактировать» запрашивает форму и заменяет карточку. Для сохранения форма обновляет тот же контейнер.
+
+```html
+<article id="contact">
+  <p>Анна</p>
+  <button hx-get="/contacts/42/edit" hx-target="#contact" hx-swap="outerHTML">
+    Редактировать
+  </button>
+</article>
+```
+
+```html
+<form id="contact" hx-patch="/contacts/42" hx-swap="outerHTML">
+  <label>Имя <input name="name" value="Анна" required></label>
+  <button>Сохранить</button>
+  <button type="button" hx-get="/contacts/42" hx-target="#contact"
+          hx-swap="outerHTML">Отмена</button>
+</form>
+```
+
+После сохранения верните карточку. При ошибке валидации верните форму с введёнными значениями и пояснениями, например со статусом `422`.

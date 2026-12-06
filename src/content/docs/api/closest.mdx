@@ -1,21 +1,13 @@
 ---
-title: Метод htmx.closest()
-description: Описание метода htmx.closest() в htmx
-origin: https://htmx.org/api/#closest
+title: "htmx.closest() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.closest()
+  hidden: true
 ---
 
-Находит ближайший подходящий элемент в родительской иерархии заданного элемента, включая сам элемент.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Используйте `element.closest(selector)`.
+:::
 
-## Параметры
-
-* `elt` — элемент, с которого начинается поиск селектора
-* `selector` — селектор для поиска
-
-## Пример
-
-```js
-// находим ближайший оборачивающий div элемента с id 'demo'
-htmx.closest(htmx.find('#demo'), 'div');
-```
+[Руководство по переходу](/migration).

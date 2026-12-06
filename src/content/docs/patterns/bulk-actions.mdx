@@ -1,0 +1,19 @@
+---
+title: "Массовые действия"
+origin: https://four.htmx.org/patterns/bulk-actions
+description: "Обработка нескольких выбранных записей"
+---
+
+Соберите идентификаторы через флажки с одинаковым именем. Укажите действие значением нажатой кнопки.
+
+```html
+<form hx-post="/messages/bulk" hx-target="#list">
+  <div id="list">
+    <label><input type="checkbox" name="id" value="42"> Сообщение 42</label>
+    <label><input type="checkbox" name="id" value="43"> Сообщение 43</label>
+  </div>
+  <button name="action" value="archive">Архивировать выбранные</button>
+</form>
+```
+
+На сервере прочитайте все значения `id`, проверьте доступ к каждой записи и верните актуальный список. Для частичного отказа верните сообщение в отдельную область.

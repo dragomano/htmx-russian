@@ -1,0 +1,14 @@
+---
+title: "Вкладки"
+origin: https://four.htmx.org/patterns/tabs
+description: "Загрузка панели и состояния выбранной вкладки"
+---
+
+Сервер возвращает одновременно набор вкладок и содержимое выбранной панели. Морфинг позволяет сохранить существующие узлы с устойчивыми `id`.
+
+```html
+<div id="tabs" hx-get="/tabs/overview" hx-trigger="load"
+     hx-target:inherited="#tabs" hx-swap:inherited="innerMorph"></div>
+```
+
+Для `/tabs/overview` верните разметку с `role="tablist"`, кнопками `role="tab"` с `hx-get` и панелью `role="tabpanel"`. Свяжите кнопки и панель через `aria-controls` и `aria-labelledby`. У выбранной вкладки установите `aria-selected="true"` и `tabindex="0"`, у остальных — `false` и `-1`. Обработайте стрелки, Home и End по [шаблону ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).

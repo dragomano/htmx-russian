@@ -1,0 +1,18 @@
+---
+title: "Сборка htmax"
+origin: https://four.htmx.org/docs/htmax
+---
+
+`htmax.js` — дистрибутив htmx с популярными расширениями в одном файле. Скачайте [htmax.min.js](https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmax.min.js) и подключите его вместо обычного файла ядра.
+
+```html
+<script src="/js/htmax.min.js"></script>
+```
+
+В сборку входят [hx-sse](/extensions/hx-sse), [hx-ws](/extensions/hx-ws), [hx-preload](/extensions/hx-preload), [hx-browser-indicator](/extensions/hx-browser-indicator), [hx-download](/extensions/hx-download), [hx-pending](/extensions/hx-pending), [hx-targets](/extensions/hx-targets), [hx-live](/extensions/hx-live), [hx-upsert](/extensions/hx-upsert), [hx-alpine-compat](/extensions/hx-alpine-compat) и [hx-history-cache](/extensions/hx-history-cache).
+
+Кэш истории в этой сборке по умолчанию выключен. Для включения добавьте перед скриптом следующий тег.
+
+```html
+<meta name="htmx-config" content='{"historyCache":{"disable":false}}'>
+```

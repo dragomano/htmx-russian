@@ -1,0 +1,24 @@
+---
+title: "Формат HCON"
+origin: https://four.htmx.org/docs/hcon-guide
+---
+
+HCON — компактный формат конфигурации htmx. Он используется в настройках `hx-swap`, модификаторах `hx-trigger`, `hx-config`, глобальном теге `meta` и заголовке `HX-Location`.
+
+```html
+<section>
+  <button hx-get="/items" hx-config="timeout:5s cache:no-cache"
+          hx-swap="innerHTML show:top showTarget:'closest section'">
+    Обновить список
+  </button>
+</section>
+```
+
+Пары `ключ:значение` разделяются пробелами или запятыми. В `hx-trigger` запятая отделяет следующий триггер. Самостоятельный флаг означает `true`. Значения могут быть числами, логическими значениями, строками или интервалами времени в параметрах, которые их поддерживают. Строку с пробелами или запятыми заключайте в кавычки. Вложенные ключи можно записывать через точку.
+
+```html
+<meta name="htmx-config" content="logAll:true historyCache.size:20">
+<meta name="htmx-config" content='{"logAll":true,"historyCache":{"size":20}}'>
+```
+
+Пример показывает два эквивалентных варианта записи для одного тега. Для параметров, принимающих HCON и JSON, строка, начатая с `{`, читается как JSON. `:inherited` и `:append` относятся к имени HTML-атрибута и задают [наследование](/inheritance).

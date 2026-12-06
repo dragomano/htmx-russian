@@ -1,25 +1,16 @@
 ---
-title: Атрибут hx-selecte
-description: Атрибут `hx-select` в htmx позволяет выбрать содержимое ответа, которое нужно заменить.
-origin: https://htmx.org/attributes/hx-selecte/
+title: "Атрибут hx-select"
+origin: https://four.htmx.org/reference/attributes/hx-select
 sidebar:
-  label: hx-selecte
+  label: hx-select
 ---
 
-Атрибут `hx-select` позволяет выбрать содержимое из ответа, которое вы хотите заменить. Значение этого атрибута — это CSS-селектор элемента или элементов, которые нужно выбрать из ответа.
-
-Вот пример, который выбирает часть содержимого ответа:
+Выбирает HTML-фрагмент из ответа по CSS-селектору. Сервер может вернуть полную страницу, из которой htmx извлечёт выбранные элементы.
 
 ```html
-<div>
-  <button hx-get="/info" hx-select="#info-detail" hx-swap="outerHTML">
-    Получить информацию!
-  </button>
-</div>
+<a href="/info" hx-get="/info" hx-select="#info-detail"
+   hx-target="#info-detail" hx-swap="outerHTML">Обновить сведения</a>
+<div id="info-detail"></div>
 ```
 
-Таким образом, эта кнопка выполнит запрос `GET` к `/info`, а затем выберет элемент с идентификатором `info-detail`, который заменит саму кнопку в DOM.
-
-## Примечания
-
-* Атрибут `hx-select` наследуется и может быть размещён на родительском элементе.
+В запросе с `hx-select` htmx передаёт [HX-Request-Type: full](/reference/headers/hx-request-type). Передавайте настройку потомкам через `hx-select:inherited`. Сервер может переопределить селектор через [HX-Reselect](/reference/headers/hx-reselect). Для дополнительных независимых фрагментов используйте [hx-select-oob](/attributes/hx-select-oob).

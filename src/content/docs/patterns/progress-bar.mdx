@@ -1,0 +1,22 @@
+---
+title: "Индикатор выполнения"
+origin: https://four.htmx.org/patterns/progress-bar
+description: "Показ хода фоновой задачи"
+---
+
+Запустите задачу запросом `POST`. В ответе сервер возвращает начальное состояние и URL для опроса.
+
+```html
+<button hx-post="/export/start" hx-target="#job" hx-swap="outerHTML">
+  Запустить экспорт
+</button>
+<div id="job"></div>
+```
+
+```html
+<div id="job" hx-get="/export/42/progress" hx-trigger="every 1s" hx-swap="outerMorph">
+  <progress aria-label="Готовность экспорта" max="100" value="35">35%</progress>
+</div>
+```
+
+Сервер возвращает актуальное значение `value`. В последнем ответе оставьте тот же `id`, удалите атрибуты опроса и покажите ссылку для скачивания.

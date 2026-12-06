@@ -1,0 +1,27 @@
+---
+title: "Миграция расширений с htmx 2"
+origin: https://four.htmx.org/docs/extension-htmx-4-migration-guide
+---
+
+В htmx 2 расширение определялось через `defineExtension()` и общий `onEvent(name, event)`. В htmx 4 загрузите файл после ядра, замените регистрацию на `registerExtension()` и перенесите обработчики в отдельные хуки событий.
+
+| Функция обратного вызова в htmx 2 | Перенос в htmx 4 |
+| --- | --- |
+| `init` | Хук `init(internalAPI)` по-прежнему вызывается при регистрации расширения и получает внутренний API. |
+| `getSelectors` | Обнаружение нужной разметки в хуках обработки. |
+| `onEvent` | Хук для отдельного события, например `htmx_before_request`. |
+| `transformResponse` | Изменение `detail.ctx.text` в `htmx_after_request`. |
+| `encodeParameters` | Изменение `detail.ctx.request.body` в `htmx_before_request`. |
+| `handleSwap` и `isInlineSwap` | `handle_swap`. Для внеплановых обновлений проверьте структуру передаваемого фрагмента. |
+
+```js
+htmx.registerExtension('trim-response', {
+  htmx_after_request(element, detail) {
+    if (element.hasAttribute('data-trim-response')) {
+      detail.ctx.text = detail.ctx.text.trim();
+    }
+  }
+});
+```
+
+Объект `XMLHttpRequest` заменён на контекст с настройками запроса в `detail.ctx.request` и нативным объектом ответа в `detail.ctx.response.raw`. Переносите хуки с учётом момента чтения и преобразования данных. См. также [переход приложения на htmx 4](/migration).

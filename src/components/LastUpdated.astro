@@ -2,8 +2,8 @@
 import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/LastUpdated.astro';
 
-const { entry, editUrl, id } = Astro.locals.starlightRoute;
-const source = entry.data.origin ? entry.data.origin : 'https://htmx.org/docs/#' + id;
+const { entry, editUrl } = Astro.locals.starlightRoute;
+const source = entry.data.origin ? entry.data.origin : 'https://four.htmx.org/docs/';
 ---
 
 {

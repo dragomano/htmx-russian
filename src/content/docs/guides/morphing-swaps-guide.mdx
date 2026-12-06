@@ -1,0 +1,23 @@
+---
+title: "Морфинг DOM"
+origin: https://four.htmx.org/docs/morphing-swaps-guide
+---
+
+Морфинг согласует существующее дерево DOM с новым HTML. При совпадении узлов htmx обновляет их атрибуты и содержимое. Повторное использование узла помогает сохранить фокус, положение курсора и состояние виджетов. Устойчивые `id` помогают сопоставить узлы при изменении порядка.
+
+| Стратегия | Что обновляется |
+| --- | --- |
+| `innerMorph` | Дочерние узлы цели. |
+| `outerMorph` | Сама цель и её поддерево. |
+| `outerSync` | Атрибуты цели и всё её содержимое. Дочерние узлы при этом заменяются. |
+
+```html
+<button hx-get="/profile" hx-target="#profile" hx-swap="outerMorph">Обновить</button>
+<section id="profile">
+  <input id="display-name" name="name">
+</section>
+```
+
+Сервер возвращает элемент `#profile` с обновлённым HTML. Для исключения узла используйте [hx-morph-skip](/attributes/hx-morph-skip). Для обновления его атрибутов при сохранении поддерева используйте [hx-morph-skip-children](/attributes/hx-morph-skip-children). [morphIgnore](/reference/config/htmx-config-morph-ignore) исключает атрибуты по префиксу, а [morphScanLimit](/reference/config/htmx-config-morph-scan-limit) ограничивает поиск совпадений среди соседей.
+
+htmx 4 включает морфинг в ядро. Проверьте поля и виджеты, чьё состояние хранится на клиенте, при переходе с отдельного расширения Idiomorph.

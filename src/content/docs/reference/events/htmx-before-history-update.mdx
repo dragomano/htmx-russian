@@ -1,0 +1,8 @@
+---
+title: "htmx:before:history:update"
+origin: https://four.htmx.org/reference/events/htmx-before-history-update
+---
+
+Перед записью истории.
+
+htmx отправляет это событие на `document`. В `event.detail.history` доступны `type` и `path`. Вызовите `event.preventDefault()`, чтобы отменить запись в истории.

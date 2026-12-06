@@ -1,0 +1,18 @@
+---
+title: "htmx.registerExtension()"
+origin: https://four.htmx.org/reference/methods/htmx-registerExtension
+---
+
+Регистрирует расширение htmx.
+
+Метод принимает имя и объект хуков. Для ограничения имён используйте [htmx.config.extensions](/reference/config/htmx-config-extensions). Подробнее в [руководстве по созданию расширений](/guides/extension-authoring-guide).
+
+## Пример
+
+```js
+htmx.registerExtension('diagnostics', {
+  htmx_after_request(element, detail) {
+    console.debug(detail.ctx.response.status);
+  }
+});
+```

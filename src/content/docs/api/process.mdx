@@ -1,21 +1,16 @@
 ---
-title: Метод htmx.process()
-description: Описание метода htmx.process() в htmx
-origin: https://htmx.org/api/#process
-sidebar:
-  label: htmx.process()
+title: "htmx.process()"
+origin: https://four.htmx.org/reference/methods/htmx-process
 ---
 
-Обрабатывает новый контент, активируя поведение htmx. Это может быть полезно, если у вас есть контент, который добавляется в DOM вне обычного цикла запросов htmx, но вы всё равно хотите, чтобы атрибуты htmx работали.
+Инициализирует атрибуты htmx в элементе и его поддереве.
 
-## Параметры
-
-* `elt` — элемент для обработки
+Для HTML, добавленного вручную, передайте корневой элемент. Если атрибуты изменились на уже обработанном элементе, передайте вторым аргументом `true` для очистки и повторной инициализации.
 
 ## Пример
 
 ```js
-document.body.innerHTML = "<div hx-get='/example'>Получить данные!</div>"
-// обрабатываем вновь добавленный контент
-htmx.process(document.body);
+const button = document.querySelector('#refresh');
+button.setAttribute('hx-trigger', 'click');
+htmx.process(button, true);
 ```

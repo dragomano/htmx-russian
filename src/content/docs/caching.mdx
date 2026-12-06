@@ -1,15 +1,14 @@
 ---
-title: Кэширование
-description: Подробнее о кэшировании в htmx
-origin: https://htmx.org/docs/#caching
+title: "Кэширование"
+origin: https://four.htmx.org/docs/#caching
 ---
 
-htmx поддерживает стандартные механизмы [HTTP-кэширования](https://developer.mozilla.org/ru/docs/Web/HTTP/Caching) из коробки.
+htmx использует стандартный [HTTP-кэш](https://developer.mozilla.org/ru/docs/Web/HTTP/Guides/Caching). Сервер может использовать `Cache-Control`, `Last-Modified` и `ETag`. Если запрос условный, неизменившийся ответ может вернуться с `304 Not Modified` без замены DOM.
 
-Если ваш сервер добавляет заголовок ответа [`Last-Modified`](https://developer.mozilla.org/ru/docs/Web/HTTP/Headers/Last-Modified) в ответ для определённого URL, браузер автоматически добавит заголовок запроса [`If-Modified-Since`](https://developer.mozilla.org/ru/docs/Web/HTTP/Headers/If-Modified-Since) при последующих запросах к тому же URL. Учтите: если ваш сервер может отдавать разный контент для одного URL в зависимости от других заголовков, вам необходимо использовать заголовок ответа [`Vary`](https://developer.mozilla.org/ru/docs/Web/HTTP/Caching#vary).
+Если один URL возвращает разную разметку по `HX-Request` или `HX-Request-Type`, перечислите эти заголовки в `Vary`. Иначе кэш может выдать фрагмент при обычном открытии страницы или полный документ для частичного обновления.
 
-Например, если сервер отдаёт полную HTML-страницу при отсутствии заголовка `HX-Request` или при значении `false`, а возвращает только фрагмент HTML при `HX-Request: true`, вам нужно добавить `Vary: HX-Request`. Это обеспечит разделение кэша на основе комбинации URL ответа и заголовка запроса `HX-Request`, а не только на основе URL ответа.
+```http
+Vary: HX-Request, HX-Request-Type
+```
 
-Если вы не можете (или не хотите) использовать заголовок `Vary`, альтернативно можно установить параметр конфигурации `getCacheBusterParam` в значение `true`. При такой настройке htmx будет добавлять параметр предотвращения кэширования в `GET`-запросы, что исключит сохранение htmx-ответов и обычных ответов в одном слоте кэша.
-
-htmx также корректно работает с [`ETag`](https://developer.mozilla.org/ru/docs/Web/HTTP/Headers/ETag). Важно помнить: если сервер может отдавать разный контент для одного URL (например, в зависимости от значения заголовка `HX-Request`), сервер должен генерировать разные значения `ETag` для каждого варианта контента.
+Проверяйте правила кэширования отдельно для HTML с персональными данными. Для периодического опроса можно использовать [hx-ptag](/extensions/hx-ptag), а для снимков истории браузера — [hx-history-cache](/extensions/hx-history-cache).

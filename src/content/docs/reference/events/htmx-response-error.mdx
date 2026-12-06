@@ -1,0 +1,14 @@
+---
+title: "htmx:response:error"
+origin: https://four.htmx.org/reference/events/htmx-response-error
+---
+
+Получен HTTP-статус 400 или выше.
+
+Статус доступен в `event.detail.ctx.response.status`. Ответ при этом может обновить DOM в соответствии с [правилами замены](/requests#коды-ответов).
+
+```js
+document.body.addEventListener('htmx:response:error', (event) => {
+  console.debug(event.detail.ctx.response.status);
+});
+```

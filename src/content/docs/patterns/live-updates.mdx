@@ -1,0 +1,21 @@
+---
+title: "Обновления в реальном времени"
+origin: https://four.htmx.org/patterns/live-updates
+description: "Получение фоновых событий от сервера"
+---
+
+Подключите [hx-sse](/extensions/hx-sse) и используйте постоянное соединение для обновлений, которые инициирует сервер.
+
+```html
+<div hx-sse:connect="/activity" hx-swap="none"></div>
+<ul id="activity-log"></ul>
+```
+
+Сервер может отправлять самостоятельные обновления в потоке.
+
+```text
+data: <hx-partial hx-target="#activity-log" hx-swap="append"><li>Поступило обновление</li></hx-partial>
+
+```
+
+Для восстановления после обрыва назначайте событиям `id`. После переподключения учитывайте `Last-Event-ID` и при возможности воспроизводите пропущенные события.

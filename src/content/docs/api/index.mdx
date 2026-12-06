@@ -1,45 +1,30 @@
 ---
-title: Javascript API
-description: Javascript API в htmx
-origin: https://htmx.org/api/
+title: "JavaScript API"
+origin: https://four.htmx.org/reference/methods
+sidebar:
+  order: 0
 ---
 
-import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+Объект htmx позволяет отправить запрос, обработать новый HTML, зарегистрировать расширение или связать своё приложение с событиями.
 
-Хотя это не является основной целью библиотеки, htmx предоставляет небольшой API вспомогательных методов, предназначенных в основном для [разработки расширений](https://htmx.org/extensions) или работы с [событиями](https://htmx.org/events).
-
-Проект [hyperscript](https://hyperscript.org/) предназначен для предоставления более обширной поддержки скриптов для приложений на основе htmx.
-
-## Методы
-
-<CardGrid>
-  <LinkCard title="htmx.addClass()" href="/api/add-class" />
-  <LinkCard title="htmx.ajax()" href="/api/ajax" />
-  <LinkCard title="htmx.closest()" href="/api/closest" />
-  <LinkCard title="htmx.defineExtension()" href="/api/define-extension" />
-  <LinkCard title="htmx.find()" href="/api/find" />
-  <LinkCard title="htmx.findAll()" href="/api/find-all" />
-  <LinkCard title="htmx.logAll()" href="/api/log-all" />
-  <LinkCard title="htmx.logNone()" href="/api/log-none" />
-  <LinkCard title="htmx.off()" href="/api/off" />
-  <LinkCard title="htmx.on()" href="/api/on" />
-  <LinkCard title="htmx.onLoad()" href="/api/on-load" />
-  <LinkCard title="htmx.parseInterval()" href="/api/parse-interval" />
-  <LinkCard title="htmx.process()" href="/api/process" />
-  <LinkCard title="htmx.remove()" href="/api/remove" />
-  <LinkCard title="htmx.removeClass()" href="/api/remove-class" />
-  <LinkCard title="htmx.removeExtension()" href="/api/remove-extension" />
-  <LinkCard title="htmx.swap()" href="/api/swap" />
-  <LinkCard title="htmx.toggleClass()" href="/api/toggle-class" />
-  <LinkCard title="htmx.trigger()" href="/api/trigger" />
-  <LinkCard title="htmx.values()" href="/api/values" />
-</CardGrid>
+| Метод | Назначение |
+| --- | --- |
+| [htmx.ajax()](/api/ajax) | Отправляет запрос через JavaScript и применяет обычный жизненный цикл htmx. |
+| [htmx.find()](/api/find) | Возвращает первый элемент по CSS-селектору. |
+| [htmx.findAll()](/api/find-all) | Возвращает все соответствующие элементы. |
+| [htmx.initialize()](/api/initialize) | Инициализирует обработку истории и содержимого body. |
+| [htmx.on()](/api/on) | Подписывается на событие. |
+| [htmx.onLoad()](/api/on-load) | Вызывает обработчик после обработки нового содержимого. |
+| [htmx.parseInterval()](/api/parse-interval) | Преобразует интервал времени в миллисекунды. |
+| [htmx.process()](/api/process) | Инициализирует атрибуты htmx в элементе и его поддереве. |
+| [htmx.registerExtension()](/api/register-extension) | Регистрирует расширение htmx. |
+| [htmx.timeout()](/api/timeout) | Создаёт промис, завершающийся по истечении интервала. |
+| [htmx.trigger()](/api/trigger) | Отправляет пользовательское событие. |
+| [htmx.swap()](/api/swap) | Применяет обновление DOM без HTTP-запроса. |
 
 ## Свойства
 
-<CardGrid>
-  <LinkCard title="htmx.config()" href="/api/config" />
-  <LinkCard title="htmx.createEventSource()" href="/api/create-event-source" />
-  <LinkCard title="htmx.createWebSocket()" href="/api/create-web-socket" />
-  <LinkCard title="htmx.logger()" href="/api/logger" />
-</CardGrid>
+- [htmx.config](/api/config) — глобальные настройки.
+- [htmx.version](/reference/config/htmx-config-version) — версия библиотеки.
+
+Изменения прежнего API описаны в [руководстве по переходу](/migration).

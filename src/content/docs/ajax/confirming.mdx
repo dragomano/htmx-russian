@@ -1,42 +1,14 @@
 ---
-title: Подтверждение запросов
-description: Нюансы подтверждения запросов в htmx
-origin: https://htmx.org/docs/#confirming
-sidebar:
-  order: 10
+title: "Подтверждение действий"
+origin: https://four.htmx.org/docs/#user-confirmations
 ---
 
-Часто вам потребуется подтверждать действие перед отправкой запроса. htmx поддерживает атрибут [hx-confirm](/attributes/hx-confirm/), который позволяет вам подтвердить действие с помощью простого диалогового окна JavaScript:
+[hx-confirm](/attributes/hx-confirm) показывает сообщение и отправляет запрос после подтверждения пользователем.
 
-```html wrap
-<button hx-delete="/account" hx-confirm="Хотите удалить свой аккаунт?">
-  Удалить мою учётку
-</button>
+```html
+<button hx-delete="/notes/42" hx-confirm="Удалить заметку?">Удалить</button>
 ```
-
-Используя события, вы можете реализовать более сложные диалоговые окна подтверждения. Пример [confirm](https://htmx.org/examples/confirm/) показывает, как использовать библиотеку [sweetalert2](https://sweetalert2.github.io/) для подтверждения действий htmx.
 
 ## Использование событий
 
-Другой вариант для подтверждения — это использование события [`htmx:confirm`](https://htmx.org/events/#htmx:confirm). Это событие срабатывает на *каждом* триггере запроса (не только на элементах с атрибутом `hx-confirm`) и может быть использовано для реализации асинхронного подтверждения запроса.
-
-Вот пример использования оповещения [sweet alert](https://sweetalert.js.org/guides/) на любом элементе с атрибутом `confirm-with-sweet-alert='true'`:
-
-```javascript wrap
-document.body.addEventListener('htmx:confirm', function (evt) {
-  if (evt.target.matches("[confirm-with-sweet-alert='true']")) {
-    evt.preventDefault();
-    swal({
-      title: "Уверены?",
-      text: "Вы уверены, что уверены?",
-      icon: "warning",
-      buttons: true,
-      dangerMode: true,
-    }).then((confirmed) => {
-      if (confirmed) {
-        evt.detail.issueRequest();
-      }
-    });
-  }
-});
-```
+Чтобы показать собственное диалоговое окно, обработайте [htmx:confirm](/reference/events/htmx-confirm). Вызовите `event.preventDefault()` синхронно. Затем после согласия пользователя вызовите `event.detail.issueRequest()`, а после отказа — `event.detail.dropRequest()`. Вопрос доступен через `event.detail.ctx.confirm`. Запрос ожидает вызова одной из этих функций.

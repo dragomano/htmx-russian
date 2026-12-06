@@ -8,6 +8,57 @@
     }
 }
 
+/* Splash pages have no sidebar toggle, so keep their header links visible. */
+@media (width < 48rem) {
+    :root[data-has-hero] {
+        --sl-nav-height: 6rem;
+    }
+
+    [data-has-hero] header > div:has(> nav) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 2rem 1fr;
+        gap: 0;
+    }
+
+    [data-has-hero] header .site-title img {
+        height: 2rem;
+    }
+
+    [data-has-hero] header > div > nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0;
+        font-size: clamp(0.75rem, 3.4vw, 0.875rem);
+    }
+
+    [data-has-hero] header > div > nav > a {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 0.5rem 0.125rem;
+    }
+}
+
+@media (width < 23rem) {
+    :root[data-has-hero] {
+        --sl-nav-height: 7.5rem;
+    }
+
+    [data-has-hero] header > div > nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 0.75rem;
+    }
+
+    [data-has-hero] header > div > nav > a {
+        justify-content: center;
+        padding-block: 0.375rem;
+    }
+}
+
 /* Style the Markdown heading links. */
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6)>a {
     color: var(--sl-color-white);

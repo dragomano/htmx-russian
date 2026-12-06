@@ -1,28 +1,15 @@
 ---
-title: Метод htmx.findAll()
-description: Описание метода htmx.findAll() в htmx
-origin: https://htmx.org/api/#findAll
-sidebar:
-  label: htmx.findAll()
+title: "htmx.findAll()"
+origin: https://four.htmx.org/reference/methods/htmx-findAll
 ---
 
-Находит все элементы, соответствующие селектору.
+Возвращает все соответствующие элементы.
 
-## Параметры
-
-* `selector` — селектор для поиска
-
-или
-
-* `elt` — корневой элемент, в котором следует искать совпадающий элемент, включая его
-* `selector` — селектор для поиска
+Используйте `htmx.findAll(selector)` или `htmx.findAll(element, selector)` для поиска в поддереве.
 
 ## Пример
 
 ```js
-// ищем все div
-var allDivs = htmx.findAll("div")
-
-// ищем все параграфы внутри указанного div
-var allParagraphsInMyDiv = htmx.findAll(htmx.find("#my-div"), "p")
+const items = htmx.findAll('#results li');
+items.forEach((item) => item.classList.add('result'));
 ```

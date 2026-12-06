@@ -1,0 +1,14 @@
+---
+title: "htmx:config:request"
+origin: https://four.htmx.org/reference/events/htmx-config-request
+---
+
+Настройка запроса до отправки.
+
+`event.detail.ctx.request.body` содержит `FormData`. Можно менять значения, заголовки и параметры запроса. Для отмены вызовите `event.preventDefault()`.
+
+```js
+document.body.addEventListener('htmx:config:request', (event) => {
+  event.detail.ctx.request.headers['X-Section'] = 'catalog';
+});
+```

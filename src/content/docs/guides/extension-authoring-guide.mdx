@@ -1,0 +1,27 @@
+---
+title: "Создание расширений"
+origin: https://four.htmx.org/docs/extension-authoring-guide
+---
+
+Расширение регистрируется через [htmx.registerExtension()](/api/register-extension). Подключите файл после ядра. Имя используется для регистрации и для списка разрешённых расширений.
+
+```js
+htmx.registerExtension('request-label', {
+  htmx_config_request(element, detail) {
+    const label = element.getAttribute('data-request-label');
+    if (label) {
+      detail.ctx.request.headers['X-Request-Label'] = label;
+    }
+  }
+});
+```
+
+## Хуки событий
+
+Хук — функция, которую htmx вызывает в определённой фазе работы. Вместо двоеточий в имени события используйте подчёркивания. Хук получает элемент и объект `detail` с данными события. Если передан `detail.ctx`, хук может прочитать или изменить этот контекст. Для отмены действия в отменяемом событии верните `false`. Подходящую фазу можно выбрать в [справочнике событий](/reference/events).
+
+## Стратегии замены
+
+Специальный хук `handle_swap(swapStyle, target, fragment, swapSpec)` вызывается при замене. Когда хук применил свою стратегию, верните `true`. Для остальных стратегий верните `false`, чтобы обработку мог продолжить другой хук. Подробности внутреннего API приведены в [официальном руководстве](https://four.htmx.org/docs/extension-authoring-guide).
+
+Для расширений htmx 2 см. [миграцию расширений](/guides/extension-htmx-4-migration-guide).

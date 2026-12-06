@@ -1,0 +1,14 @@
+---
+title: "htmx:before:swap"
+origin: https://four.htmx.org/reference/events/htmx-before-swap
+---
+
+Перед обновлением DOM.
+
+`event.detail.ctx` содержит контекст, а `event.detail.tasks` — подготовленные задачи замены. Вызовите `event.preventDefault()`, чтобы отменить замену. Для настройки цели и выбора фрагмента используйте [hx-status](/attributes/hx-status) или заголовки ответа.
+
+```js
+document.body.addEventListener('htmx:before:swap', (event) => {
+  console.debug(event.detail.ctx.target);
+});
+```

@@ -1,0 +1,14 @@
+---
+title: "htmx:finally:request"
+origin: https://four.htmx.org/reference/events/htmx-finally-request
+---
+
+Завершение попытки выполнить запрос.
+
+Срабатывает после обработки ответа, ошибки или отмены, если запрос уже перешёл к выполнению. Подходит для очистки ресурсов, выделенных в `htmx:before:request`. Если запрос остановлен в `htmx:config:request`, выполните необходимую очистку в этом же обработчике.
+
+```js
+document.addEventListener('htmx:finally:request', (event) => {
+  console.debug(event.detail.ctx);
+});
+```

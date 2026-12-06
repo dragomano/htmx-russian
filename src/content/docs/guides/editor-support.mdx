@@ -1,0 +1,24 @@
+---
+title: "Поддержка редакторов"
+origin: https://four.htmx.org/docs/editor-support
+---
+
+## JetBrains
+
+Пакет `htmx.org` содержит описание web-types для атрибутов htmx 4, атрибутов встроенных расширений и тега `<hx-partial>`. При установке через npm IDE читает метаданные пакета. Для проекта без npm скачайте [htmx.web-types.json](https://four.htmx.org/js/editors/jetbrains/htmx.web-types.json) и укажите файл в `package.json`.
+
+```json
+{
+  "web-types": "./htmx.web-types.json"
+}
+```
+
+## VS Code
+
+[HTMX Toolkit](https://marketplace.visualstudio.com/items?itemName=atoolz.htmx-vscode-toolkit) предоставляет подсказки, документацию при наведении и сниппеты для htmx 2 и 4.
+
+## Редакторы с LSP
+
+Языковой сервер сообщества [htmx-lsp](https://github.com/ThePrimeagen/htmx-lsp) добавляет автодополнение атрибутов. Сверяйте поддержку htmx 4 с документацией используемой версии.
+
+Для инструментов, которые читают Markdown, доступны [оглавление llms.txt](https://four.htmx.org/llms.txt) и [полная документация](https://four.htmx.org/docs.md).

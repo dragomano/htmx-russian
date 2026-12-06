@@ -1,0 +1,8 @@
+---
+title: "htmx:confirm"
+origin: https://four.htmx.org/reference/events/htmx-confirm
+---
+
+Подтверждение запроса.
+
+Вызовите `event.preventDefault()` для собственного диалога. Затем обязательно вызовите `event.detail.issueRequest()` или `event.detail.dropRequest()`. Вопрос берётся из `event.detail.ctx.confirm`.

@@ -1,0 +1,18 @@
+---
+title: "Поиск при вводе"
+origin: https://four.htmx.org/patterns/active-search
+description: "Обновление результатов по мере ввода"
+---
+
+Отправляйте запрос после паузы во вводе. При появлении нового запроса отменяйте прежний, чтобы запоздавший ответ не перезаписал результаты.
+
+```html
+<label>Поиск
+  <input type="search" name="q" hx-get="/search"
+         hx-trigger="input changed delay:250ms, search"
+         hx-target="#results" hx-sync="this:replace">
+</label>
+<ul id="results" aria-live="polite"></ul>
+```
+
+Сервер получает `q` в строке запроса и возвращает элементы `<li>` или сообщение об отсутствии результатов.

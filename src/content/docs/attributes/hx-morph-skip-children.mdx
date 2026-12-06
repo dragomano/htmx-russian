@@ -1,0 +1,12 @@
+---
+title: "hx-morph-skip-children"
+origin: https://four.htmx.org/reference/attributes/hx-morph-skip-children
+---
+
+При `innerMorph` и `outerMorph` позволяет обновлять атрибуты элемента с сохранением его дочерних узлов. Это удобно, если содержимым управляет сторонний компонент.
+
+```html
+<div id="chart" class="chart ready" hx-morph-skip-children></div>
+```
+
+Глобальный селектор задаёт [htmx.config.morphSkipChildren](/reference/config/htmx-config-morph-skip-children).

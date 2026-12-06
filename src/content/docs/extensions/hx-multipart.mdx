@@ -1,0 +1,37 @@
+---
+title: "hx-multipart"
+origin: https://four.htmx.org/extensions/hx-multipart
+description: "Ответ multipart/mixed"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-multipart.js"></script>
+```
+
+## Использование
+
+Расширение последовательно обрабатывает части ответа `multipart/mixed`. Укажите границу частей в `Content-Type` ответа и тип содержимого в заголовках каждой части.
+
+```html
+<button hx-get="/export/stream" hx-target="#updates" hx-swap="append">
+  Показать ход обработки
+</button>
+<div id="updates" role="log"></div>
+```
+
+```http
+Content-Type: multipart/mixed; boundary=update
+
+--update
+Content-Type: text/html
+
+<p>Данные обработаны</p>
+--update--
+```
+
+В конечном потоке последняя граница закрывает ответ. Для постоянного потока используйте `hx-multipart:connect`. После обрыва сервер может сверять `HX-Last-Part-ID` с идентификаторами `HX-Part-ID` уже отправленных частей.

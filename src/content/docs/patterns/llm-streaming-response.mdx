@@ -1,0 +1,17 @@
+---
+title: "Потоковый ответ языковой модели"
+origin: https://four.htmx.org/patterns/llm-streaming-response
+description: "Показ ответа по мере генерации"
+---
+
+Подключите [hx-sse](/extensions/hx-sse) и отправьте обычный запрос, на который сервер отвечает потоком `text/event-stream`.
+
+```html
+<form hx-post="/generate" hx-target="#conversation" hx-swap="append scroll:bottom">
+  <label>Сообщение <input name="prompt" required></label>
+  <button>Отправить</button>
+</form>
+<div id="conversation" role="log"></div>
+```
+
+Первое сообщение потока может вставить контейнер ответа с уникальным `id`. Следующие сообщения добавляют экранированный текст в этот контейнер через `<hx-partial>`. Сервер закрывает поток после завершения генерации. Каждое сообщение SSE заканчивается пустой строкой.

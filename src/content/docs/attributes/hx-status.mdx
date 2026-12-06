@@ -1,0 +1,24 @@
+---
+title: "hx-status"
+origin: https://four.htmx.org/reference/attributes/hx-status
+---
+
+Управляет заменой DOM для выбранных кодов ответа.
+
+```html
+<form hx-post="/save" hx-target="#result"
+      hx-status:422="target:#errors select:.field-errors"
+      hx-status:5xx="swap:none">
+  <button>Сохранить</button>
+</form>
+<div id="result"></div>
+<div id="errors" role="status"></div>
+```
+
+## Шаблоны кодов
+
+Укажите точный код (`422`), диапазон по последней цифре (`50x`) или класс (`5xx`). Самое конкретное правило имеет приоритет.
+
+## Параметры
+
+`swap` задаёт стратегию замены, `target` — целевой элемент, `select` — селектор фрагмента ответа. `push` и `replace` управляют записью в истории браузера, `transition` включает или выключает View Transition API для этой замены. Значения из правила переопределяют соответствующие HX-заголовки ответа. Для каждого шаблона кода htmx сначала проверяет [htmx.config.noSwap](/reference/config/htmx-config-no-swap), затем соответствующий `hx-status`.

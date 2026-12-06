@@ -1,0 +1,24 @@
+---
+title: "hx-browser-indicator"
+origin: https://four.htmx.org/extensions/hx-browser-indicator
+description: "Индикатор загрузки вкладки"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-browser-indicator.js"></script>
+```
+
+## Использование
+
+Позволяет браузеру показывать системный индикатор загрузки вкладки во время запроса.
+
+```html
+<button hx-get="/report" hx-browser-indicator="true">Подготовить отчёт</button>
+```
+
+Для применения ко всем усиленным ссылкам и формам задайте `boostBrowserIndicator: true` в глобальной конфигурации. Поведение кнопки остановки зависит от браузера. Для индикатора внутри страницы используйте [hx-indicator](/attributes/hx-indicator).

@@ -18,12 +18,20 @@ export default defineConfig({
         starlightThemeNova({
           nav: [
             {
-              label: 'Атрибуты',
-              href: '/attributes/hx-boost',
+              label: 'Документация',
+              href: '/introduction',
             },
             {
-              label: 'API',
-              href: '/api',
+              label: 'Справочник',
+              href: '/reference',
+            },
+            {
+              label: 'Примеры',
+              href: '/patterns',
+            },
+            {
+              label: 'Расширения',
+              href: '/extensions',
             },
           ]
         }),
@@ -43,6 +51,10 @@ export default defineConfig({
                   link: 'installing',
                 },
                 {
+                  label: 'Переход с htmx 2 на 4',
+                  link: 'migration',
+                },
+                {
                   label: 'Конфигурация',
                   link: 'config',
                 },
@@ -55,6 +67,14 @@ export default defineConfig({
                   link: 'requests',
                 },
                 {
+                  label: 'Усиление ссылок и форм',
+                  link: 'boosting',
+                },
+                {
+                  label: 'История браузера',
+                  link: 'history',
+                },
+                {
                   label: 'Анимации',
                   link: 'animations',
                 },
@@ -63,8 +83,8 @@ export default defineConfig({
                   link: 'validation',
                 },
                 {
-                  label: 'Расширения',
-                  link: 'extensions',
+                  label: 'Потоковый HTML',
+                  link: 'streaming',
                 },
                 {
                   label: 'События и логирование',
@@ -75,12 +95,16 @@ export default defineConfig({
                   link: 'debugging',
                 },
                 {
-                  label: 'Скриптинг',
+                  label: 'Клиентский JavaScript',
                   link: 'scripting',
                 },
                 {
                   label: 'Сторонний JavaScript',
                   link: '3rd-party',
+                },
+                {
+                  label: 'Веб-компоненты',
+                  link: 'web-components',
                 },
                 {
                   label: 'Кэширование',
@@ -93,6 +117,19 @@ export default defineConfig({
                 {
                   label: 'Обучающие статьи и ролики',
                   link: 'learning',
+                },
+                {
+                  label: 'Руководства',
+                  items: [
+                    { label: 'Морфинг DOM', link: 'guides/morphing-swaps-guide' },
+                    { label: 'События', link: 'guides/htmx-events-guide' },
+                    { label: 'hx-live', link: 'guides/hx-live-guide' },
+                    { label: 'Создание расширений', link: 'guides/extension-authoring-guide' },
+                    { label: 'Миграция расширений', link: 'guides/extension-htmx-4-migration-guide' },
+                    { label: 'HCON', link: 'guides/hcon-guide' },
+                    { label: 'htmax', link: 'guides/htmax' },
+                    { label: 'Поддержка редакторов', link: 'guides/editor-support' },
+                  ],
                 },
               ],
             },
@@ -111,9 +148,10 @@ export default defineConfig({
             {
               id: 'attributes',
               label: 'Атрибуты',
-              link: '/attributes/hx-boost',
+              link: '/reference/attributes',
               icon: 'seti:vala',
               items: [
+                { label: 'Обзор атрибутов', link: 'reference/attributes' },
                 {
                   label: 'Список',
                   items: [{ autogenerate: { directory: 'attributes' } }],
@@ -132,6 +170,41 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              id: 'reference',
+              label: 'Справочник',
+              link: '/reference',
+              icon: 'list-format',
+              items: [
+                { label: 'Справочник htmx 4', link: 'reference' },
+                { label: 'Атрибуты', link: 'reference/attributes' },
+                { label: 'JavaScript API', link: 'api' },
+                { label: 'Заголовки', items: [{ autogenerate: { directory: 'reference/headers' } }] },
+                { label: 'События', items: [{ autogenerate: { directory: 'reference/events' } }] },
+                { label: 'Конфигурация', items: [{ autogenerate: { directory: 'reference/config' } }] },
+                { label: 'Теги', items: [{ autogenerate: { directory: 'reference/tags' } }] },
+              ],
+            },
+            {
+              id: 'patterns',
+              label: 'Примеры',
+              link: '/patterns',
+              icon: 'puzzle',
+              items: [{ autogenerate: { directory: 'patterns' } }],
+            },
+            {
+              id: 'extensions',
+              label: 'Расширения',
+              link: '/extensions',
+              icon: 'add-document',
+              items: [
+                { label: 'Каталог расширений', link: 'extensions' },
+                {
+                  label: 'Список',
+                  items: [{ autogenerate: { directory: 'extensions' } }],
+                },
+              ],
+            },
           ],
           {
             exclude: ['/404'],
@@ -139,7 +212,7 @@ export default defineConfig({
         ),
       ],
       title: 'htmx по-русски',
-      description: 'Документация htmx на русском языке.',
+      description: 'Документация htmx 4 на русском языке.',
       head: [
         {
           tag: 'meta',

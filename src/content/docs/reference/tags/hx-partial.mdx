@@ -1,0 +1,14 @@
+---
+title: "<hx-partial>"
+origin: https://four.htmx.org/reference/tags/hx-partial
+---
+
+Описывает частичное обновление в HTML-ответе. htmx выполняет его после того, как запустит основную замену.
+
+```html
+<hx-partial hx-target="#messages" hx-swap="append">
+  <p>Настройки сохранены</p>
+</hx-partial>
+```
+
+Если `hx-target` опущен, htmx выбирает целевой элемент по `id` контейнера. Стратегия замены берётся из `htmx.config.defaultSwap`, обычно это `innerHTML`. Эквивалентная запись использует `<template hx type="partial">`. См. [Обновление нескольких областей](/ajax/oob-swaps).

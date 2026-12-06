@@ -1,0 +1,14 @@
+---
+title: "htmx:after:request"
+origin: https://four.htmx.org/reference/events/htmx-after-request
+---
+
+После чтения тела ответа.
+
+Доступны `event.detail.ctx.response` с полями `status`, `headers` и `raw`, а также прочитанное тело `event.detail.ctx.text`. Содержимое можно преобразовать до замены.
+
+```js
+document.body.addEventListener('htmx:after:request', (event) => {
+  console.debug(event.detail.ctx.response.status);
+});
+```

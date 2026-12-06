@@ -1,0 +1,35 @@
+---
+title: "hx-upsert"
+origin: https://four.htmx.org/extensions/hx-upsert
+description: "Обновление по идентификатору и вставка новых элементов"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-upsert.js"></script>
+```
+
+## Использование
+
+Стратегия `upsert` заменяет существующие элементы с тем же `id` и вставляет новые в целевой контейнер. Элементы, которых нет в ответе, остаются на месте.
+
+```html
+<button hx-get="/items/changes" hx-target="#items"
+        hx-swap="upsert key:data-priority sort">Обновить список</button>
+<div id="items">
+  <div id="item-1" data-priority="1">Первая запись</div>
+</div>
+```
+
+Ответ на `GET /items/changes` обновит `#item-1` и добавит `#item-2`.
+
+```html
+<div id="item-1" data-priority="1">Изменённая запись</div>
+<div id="item-2" data-priority="2">Вторая запись</div>
+```
+
+`key:data-priority` задаёт атрибут для выбора позиции новых элементов. Для поиска существующей записи по-прежнему нужен `id`. Значения `sort` и `sort:desc` задают порядок вставки, а `prepend` помещает элементы без ключа в начало. При замене по `id` обновлённый элемент остаётся на прежней позиции. `upsert` также можно применить на [hx-partial](/reference/tags/hx-partial).

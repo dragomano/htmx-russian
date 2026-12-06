@@ -1,28 +1,13 @@
 ---
-title: Атрибут hx-params
-description: Атрибут `hx-params` в htmx позволяет фильтровать параметры, которые будут отправлены с AJAX-запросом.
-origin: https://htmx.org/attributes/hx-params/
+title: "hx-params в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#attributes
+topic: attributes
 sidebar:
-  label: hx-params
+  hidden: true
 ---
 
-Атрибут `hx-params` позволяет вам фильтровать параметры, которые будут отправлены с AJAX-запросом.
+:::note[Переход с htmx 2]
+В ядре htmx 4 этот атрибут удалён. Фильтруйте собранные поля через `event.detail.ctx.request.body` в [htmx:config:request](/reference/events/htmx-config-request).
+:::
 
-Возможные значения этого атрибута:
-
-* `*` — Включить все параметры (по умолчанию)
-* `none` — Не включать никаких параметров
-* `not <param-list>` — Включить все, кроме списка имён параметров, разделенных запятыми
-* `<param-list>` — Включить только список имён параметров, разделённых запятыми
-
-```html wrap
-<div hx-get="/example" hx-params="*">
-  Получить некоторый HTML, включая параметры
-</div>
-```
-
-Этот div будет включать все параметры, которые были бы в `POST`, но они будут закодированы в URL и включены в URL, как обычно для `GET`.
-
-## Примечание
-
-* `hx-params` наследуется и может быть размещён на родительском элементе.
+[Руководство по переходу](/migration).

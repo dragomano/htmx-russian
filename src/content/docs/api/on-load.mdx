@@ -1,21 +1,16 @@
 ---
-title: Метод htmx.onLoad()
-description: Описание метода htmx.onLoad() в htmx
-origin: https://htmx.org/api/#onLoad
-sidebar:
-  label: htmx.onLoad()
+title: "htmx.onLoad()"
+origin: https://four.htmx.org/reference/methods/htmx-onLoad
 ---
 
-Добавляет обратный вызов для события `htmx:load`. Это можно использовать для обработки нового контента, например, для инициализации контента с помощью библиотеки JavaScript.
+Вызывает обработчик после обработки нового содержимого.
 
-## Параметры
-
-* `callback(elt)` — функция обратного вызова, которая будет вызвана для нового загруженного контента
+Обработчик получает корень обработанного поддерева. Метод подписывается на [htmx:after:process](/reference/events/htmx-after-process).
 
 ## Пример
 
 ```js
-htmx.onLoad(function (elt) {
-  MyLibrary.init(elt);
-})
+htmx.onLoad((root) => {
+  root.querySelectorAll('[data-widget]').forEach(initializeWidget);
+});
 ```

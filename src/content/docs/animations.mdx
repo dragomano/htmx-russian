@@ -1,10 +1,20 @@
 ---
-title: Анимации
-description: Подробнее об анимации в htmx
-origin: https://htmx.org/docs/#animations
+title: "Анимации"
+origin: https://four.htmx.org/docs/#swapping-animations
 ---
 
-Htmx позволяет использовать [CSS переходы](/ajax/css-transitions/)
-во многих ситуациях, используя только HTML и CSS.
+Для анимаций при обновлении DOM используйте [переходы CSS](/ajax/css-transitions) или View Transition API.
 
-Подробности о доступных опциях смотрите в [Руководстве по анимациям](https://htmx.org/examples/animations/).
+## View Transitions
+
+Добавьте `transition:true` к [hx-swap](/attributes/hx-swap). Если браузер поддерживает View Transition API, htmx выполнит обновление в переходе между двумя состояниями страницы.
+
+```html
+<button hx-get="/gallery/next" hx-target="#gallery"
+        hx-swap="innerHTML transition:true">
+  Следующее изображение
+</button>
+<section id="gallery"></section>
+```
+
+Чтобы включить переходы глобально, используйте [htmx.config.transitions](/reference/config/htmx-config-transitions). Для отдельного запроса их можно отключить через `transition:false`. События [до](/reference/events/htmx-before-view-transition) и [после](/reference/events/htmx-after-view-transition) помогают связать переход со скриптами.

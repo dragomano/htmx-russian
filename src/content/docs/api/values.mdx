@@ -1,21 +1,13 @@
 ---
-title: Метод htmx.values()
-description: Описание метода htmx.values() в htmx
-origin: https://htmx.org/api/#values
+title: "htmx.values() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.values()
+  hidden: true
 ---
 
-Возвращает значения ввода, которые будут определены для данного элемента с помощью механизма разрешения значений htmx.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Используйте `new FormData(form)` для нативных полей или [htmx:config:request](/reference/events/htmx-config-request) для данных, которые уже собрал htmx.
+:::
 
-## Параметры
-
-* `elt` — элемент, для которого нужно определить значения
-* `request type` — тип запроса (например, `get` или `post`); не-GЕT запросы будут включать форму, содержащую элемент. По умолчанию используется `post`.
-
-## Пример
-
-```js
-// получаем значения, связанные с этой формой
-var values = htmx.values(htmx.find("#myForm"));
-```
+[Руководство по переходу](/migration).

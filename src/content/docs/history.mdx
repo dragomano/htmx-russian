@@ -1,0 +1,30 @@
+---
+title: "История браузера"
+origin: https://four.htmx.org/docs/#browser-history-support
+---
+
+[hx-push-url](/attributes/hx-push-url) добавляет запись в историю браузера. Значение `true` использует URL запроса, а явный путь задаёт другой адрес. [hx-replace-url](/attributes/hx-replace-url) обновляет текущую запись. Сервер может переопределить оба решения через [HX-Push-Url](/reference/headers/hx-push-url) и [HX-Replace-Url](/reference/headers/hx-replace-url).
+
+```html
+<a href="/catalog" hx-get="/catalog" hx-select="#catalog"
+   hx-target="#catalog" hx-swap="outerHTML" hx-push-url="true">
+  Каталог
+</a>
+<main id="catalog"></main>
+```
+
+URL из строки адреса должен открываться как полная страница, например во вкладке или после перезагрузки. При нажатии «Назад» или «Вперёд» htmx снова запрашивает этот URL с [HX-History-Restore-Request](/reference/headers/hx-history-restore-request) и `HX-Request-Type: full`.
+
+## Восстановление части страницы
+
+Обычно htmx восстанавливает содержимое `<body>`. Пометьте область через [hx-history-elt](/attributes/hx-history-elt), чтобы обновлять только её. Размещайте отметку на соответствующем элементе каждой страницы, участвующей в навигации.
+
+```html
+<main hx-history-elt>
+  <h1>Каталог</h1>
+</main>
+```
+
+## Настройка истории
+
+[htmx.config.history](/reference/config/htmx-config-history) принимает `true` для восстановления через запрос htmx, `"reload"` для полной перезагрузки и `false` для отключения управления историей со стороны htmx. Расширение [hx-history-cache](/extensions/hx-history-cache) может сохранять снимки в `sessionStorage`.

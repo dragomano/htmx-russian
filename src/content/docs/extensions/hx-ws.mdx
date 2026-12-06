@@ -1,0 +1,32 @@
+---
+title: "hx-ws"
+origin: https://four.htmx.org/extensions/hx-ws
+description: "Обмен по WebSocket"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-ws.js"></script>
+```
+
+## Использование
+
+Укажите URL WebSocket в `hx-ws:connect`. htmx может использовать HTML из входящих текстовых сообщений для обновления целевого элемента.
+
+```html
+<section hx-ws:connect="/chat" hx-target="#messages" hx-swap="append">
+  <div id="messages" role="log"></div>
+  <form hx-ws:send>
+    <input name="message" required>
+    <button>Отправить</button>
+  </form>
+</section>
+```
+
+`hx-ws:send` отправляет данные формы в JSON через соединение ближайшего элемента с `hx-ws:connect`. Каждый такой элемент открывает отдельное соединение. Входящее сообщение может содержать [частичное обновление](/reference/tags/hx-partial). Проверяйте права пользователя и содержимое сообщений на сервере.
+
+В htmx 4 загрузите новый скрипт и замените `ws-connect` и `ws-send` на `hx-ws:connect` и `hx-ws:send`. Свой URL в `hx-ws:send` не нужен. События соединения и сообщений перечислены в [справке расширения](https://four.htmx.org/extensions/hx-ws#events).

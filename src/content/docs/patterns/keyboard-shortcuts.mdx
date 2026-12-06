@@ -1,0 +1,17 @@
+---
+title: "Сочетания клавиш"
+origin: https://four.htmx.org/patterns/keyboard-shortcuts
+description: "Запуск того же запроса с клавиатуры"
+---
+
+Оставьте видимую кнопку и укажите сочетание клавиш как второй триггер.
+
+```html
+<button hx-get="/drafts" hx-target="#drafts"
+        hx-trigger="click, keyup[altKey && shiftKey && code == 'KeyD'] from:body">
+  Открыть черновики
+</button>
+<section id="drafts"></section>
+```
+
+`code` обозначает физическую клавишу и подходит для сочетания при смене раскладки. Проверьте возможные конфликты с сочетаниями операционной системы и браузера.

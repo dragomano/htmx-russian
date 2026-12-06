@@ -1,55 +1,36 @@
 ---
-title: Наследование атрибутов
-description: Как наследовать атрибуты в htmx
+title: "Наследование атрибутов"
+origin: https://four.htmx.org/docs/#attribute-inheritance
 ---
 
-Большинство атрибутов в htmx наследуются: они применяются как к элементу, на котором указаны, так и к его дочерним элементам. Это позволяет «поднимать» атрибуты вверх по DOM, избегая дублирования кода. Рассмотрим следующий пример:
+В htmx 4 каждый атрибут действует на элементе, где он объявлен. Добавьте `:inherited`, чтобы передать его значение дочерним элементам.
 
-```html
-<button hx-delete="/account" hx-confirm="Уверены?">
-  Удалить учётку
-</button>
-<button hx-put="/account" hx-confirm="Уверены?">
-  Обновить учётку
-</button>
+```html wrap
+<section hx-target:inherited="#content" hx-swap:inherited="innerHTML">
+  <button hx-get="/news">Новости</button>
+  <button hx-get="/events">События</button>
+  <button hx-get="/info" hx-target="#info">Справка</button>
+</section>
+<div id="content"></div>
+<aside id="info"></aside>
 ```
 
-В данном случае атрибут `hx-confirm` дублируется. Решение — перенести его на уровень выше, к родительскому элементу:
+Обе первые кнопки обновляют `#content`. Кнопка «Справка» задаёт собственную цель. Если несколько предков объявляют одно свойство, приоритет имеет ближайшее объявление.
+
+## Добавление к унаследованному значению
+
+Для атрибутов, которые принимают списки или объекты, есть `:append`. В этом примере форма отправит данные как из `#account-id`, так и из `#filters`.
 
 ```html
-<div hx-confirm="Уверены?">
-  <button hx-delete="/account">
-    Удалить учётку
-  </button>
-  <button hx-put="/account">
-    Обновить учётку
-  </button>
-</div>
+<section hx-include:inherited="#account-id">
+  <input type="hidden" name="account" id="account-id" value="42">
+  <form hx-post="/report" hx-include:append="#filters">
+    <button>Сформировать отчёт</button>
+  </form>
+  <div id="filters"><input name="period" value="month"></div>
+</section>
 ```
 
-Теперь атрибут `hx-confirm` будет применяться ко всем элементам с htmx внутри этого блока.
+Сочетайте `:inherited:append`, если объединённое значение должно передаваться дальше по дереву. Для `hx-headers` и `hx-vals` одноимённые ключи из ближайшего объявления имеют приоритет.
 
-Иногда требуется отменить это наследование. Например, если в группе есть кнопка отмены, для которой подтверждение не нужно. В этом случае можно добавить директиву `unset`:
-
-```html
-<button hx-confirm="unset">Отмена</button>
-
-```html
-<div hx-confirm="Уверены?">
-  <button hx-delete="/account">
-    Удалить учётку
-  </button>
-  <button hx-put="/account">
-    Обновить учётку
-  </button>
-  <button hx-confirm="unset" hx-get="/">
-    Отменить
-  </button>
-</div>
-```
-
-Две верхние кнопки будут показывать диалог подтверждения, а нижняя кнопка отмены — нет.
-
-Наследование можно отключить для отдельных элементов и атрибутов с помощью атрибута [`hx-disinherit`](/attributes/hx-disinherit).
-
-Чтобы полностью отключить наследование атрибутов, установите конфигурационную переменную `htmx.config.disableInheritance` в `true`. Это отключит наследование по умолчанию и позволит явно указывать наследование с помощью атрибута [`hx-inherit`](/attributes/hx-inherit).
+При миграции можно временно включить [implicitInheritance](/reference/config/htmx-config-implicit-inheritance). HTTP-атрибуты, `hx-action` и `hx-trigger` и в этом режиме требуют явного наследования.

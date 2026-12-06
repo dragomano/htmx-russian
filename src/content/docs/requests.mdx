@@ -1,143 +1,63 @@
 ---
-title: Запросы и ответы
-description: Подробнее о запросах и ответах в htmx
-origin: https://htmx.org/docs/#requests
+title: "Запросы и ответы"
+origin: https://four.htmx.org/docs/#issuing-requests--handling-responses
 ---
 
-Htmx ожидает, что ответы на AJAX-запросы, которые он делает, будут в формате HTML. Обычно это фрагменты HTML (хотя полный HTML-документ, соответствующий тегу [hx-select](/attributes/hx-select/), также может быть полезен). Htmx затем заменит возвращённый HTML в документе в указанной цели и с указанной стратегией замены.
+htmx отправляет запрос через `fetch()`, читает ответ сервера и вставляет HTML-фрагмент в DOM. Чтобы связать эти шаги, задайте HTTP-метод и URL, [событие](/ajax/triggers), [целевой элемент](/ajax/targets) и [стратегию замены](/ajax/swapping).
 
-Иногда вы можете захотеть ничего не делать при замене, но всё же, возможно, вызвать событие на стороне клиента ([см. ниже](#заголовки-ответа)).
+| Атрибут | Метод |
+| --- | --- |
+| [hx-get](/attributes/hx-get) | `GET` |
+| [hx-post](/attributes/hx-post) | `POST` |
+| [hx-put](/attributes/hx-put) | `PUT` |
+| [hx-patch](/attributes/hx-patch) | `PATCH` |
+| [hx-delete](/attributes/hx-delete) | `DELETE` |
+| [hx-query](/attributes/hx-query) | `QUERY` |
 
-В этом случае по умолчанию вы можете вернуть код ответа `204 - No Content`, и htmx проигнорирует содержимое ответа.
+Метод и адрес можно указать раздельно через [hx-method](/attributes/hx-method) и [hx-action](/attributes/hx-action). Правила сбора полей описаны в разделе [Формы и параметры](/ajax/parameters).
 
-В случае ошибки ответа от сервера (например, 404 или 501) htmx вызовет событие [`htmx:responseError`](https://htmx.org/events/#htmx:responseError), которое вы можете обработать.
+## Коды ответов
 
-В случае ошибки соединения будет вызвано событие [`htmx:sendError`](https://htmx.org/events/#htmx:sendError).
-
-### Настройка обработки ответов
-
-Вы можете настроить вышеописанное поведение htmx, изменяя или заменяя массив `htmx.config.responseHandling`. Этот объект представляет собой коллекцию объектов JavaScript, определённых следующим образом:
-
-```js wrap
-responseHandling: [
-    {code:"204", swap: false},   // 204 - No Content по умолчанию ничего не делает, но не является ошибкой
-    {code:"[23]..", swap: true}, // Ответы 200 и 300 не являются ошибками и заменяются
-    {code:"[45]..", swap: false, error:true}, // Ответы 400 и 500 не заменяются и являются ошибками
-    {code:"...", swap: false}    // захват всех других кодов ответа
-]
-```
-
-Когда htmx получает ответ, он будет по порядку проходить по массиву `htmx.config.responseHandling` и проверять, соответствует ли свойство `code` данного объекта, рассматриваемое как регулярное выражение, текущему ответу. Если запись соответствует текущему коду ответа, она будет использована для определения того, как будет обрабатываться ответ.
-
-Доступные поля для конфигурации обработки ответов в записях этого массива:
-
-* `code` - строка, представляющая регулярное выражение, которое будет проверяться на соответствие кодам ответа.
-* `swap` - `true`, если ответ должен быть заменен в DOM, `false` в противном случае.
-* `error` - `true`, если htmx должен рассматривать этот ответ как ошибку.
-* `ignoreTitle` - `true`, если htmx должен игнорировать теги заголовков в ответе.
-* `select` - CSS-селектор, который будет использоваться для выбора содержимого из ответа.
-* `target` - CSS-селектор, указывающий альтернативную цель для ответа.
-* `swapOverride` - альтернативный механизм замены для ответа.
-
-#### Примеры настройки обработки ответов
-
-В качестве примера того, как использовать эту конфигурацию, рассмотрим ситуацию, когда серверный фреймворк отвечает с кодом [`422 - Unprocessable Entity`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) при возникновении ошибок валидации. По умолчанию htmx проигнорирует ответ, так как он соответствует регулярному выражению `[45]..`.
-
-Используя механизм [мета-конфигурации](https://htmx.org/docs/#configuration-options) для настройки responseHandling, мы могли бы добавить следующую конфигурацию:
+По умолчанию htmx вставляет ответы в DOM, включая HTML из ответов с кодами `4xx` и `5xx`. При `204` и `304` htmx пропускает основную замену. Для ответа с кодом от 400 htmx также вызывает [htmx:response:error](/reference/events/htmx-response-error).
 
 ```html
-<!--
-  * 204 No Content по умолчанию ничего не делает, но не является ошибкой.
-  * Ответы 2xx, 3xx и 422 не являются ошибками и заменяются.
-  * Ответы 4xx и 5xx не заменяются и являются ошибками.
-  * Все остальные ответы заменяются с использованием "..." в качестве захвата всех.
--->
-<meta
-	name="htmx-config"
-	content='{
-        "responseHandling":[
-            {"code":"204", "swap": false},
-            {"code":"[23]..", "swap": true},
-            {"code":"422", "swap": true},
-            {"code":"[45]..", "swap": false, "error":true},
-            {"code":"...", "swap": true}
-        ]
-    }'
-/>
+<form hx-post="/profile"
+      hx-target="#profile"
+      hx-status:422="target:#errors"
+      hx-status:503="swap:none">
+  <input type="email" name="email" required>
+  <button>Сохранить</button>
+</form>
+<div id="profile"></div>
+<div id="errors" role="status"></div>
 ```
 
-Если вы хотите заменить все ответы, независимо от кода HTTP, вы можете использовать следующую конфигурацию:
+[hx-status](/attributes/hx-status) ищет правило от самого конкретного к общему, например `503`, `50x`, `5xx`. Глобальный список кодов без замены задаёт [htmx.config.noSwap](/reference/config/htmx-config-no-swap).
 
-```html
-<!--все ответы заменяются-->
-<meta name="htmx-config" content='{"responseHandling": [{"code":".*", "swap": true}]}' />
-```
+## Заголовки запроса
 
-Наконец, стоит рассмотреть возможность использования расширения [Response Targets](https://htmx.org/extensions/response-targets), которое позволяет вам настраивать поведение кодов ответов декларативно через атрибуты.
+- [HX-Request](/reference/headers/hx-request) содержит `true` для запросов htmx.
+- [HX-Request-Type](/reference/headers/hx-request-type) различает запросы за фрагментом (`partial`) и полной страницей (`full`).
+- [HX-Source](/reference/headers/hx-source) и [HX-Target](/reference/headers/hx-target) передают элемент-источник и целевой элемент в формате `tag#id`. Если идентификатор отсутствует, заголовок содержит только имя тега.
+- [HX-Current-URL](/reference/headers/hx-current-url) содержит текущий URL браузера. [HX-Boosted](/reference/headers/hx-boosted) и [HX-History-Restore-Request](/reference/headers/hx-history-restore-request) обозначают усиленную навигацию и восстановление истории соответственно.
 
-### CORS
+Дополнительные заголовки задаются через [hx-headers](/attributes/hx-headers) или обработчик [htmx:config:request](/reference/events/htmx-config-request).
 
-При использовании htmx в контексте кросс-доменных запросов не забудьте настроить ваш веб-сервер для установки заголовков Access-Control, чтобы заголовки htmx были видимы на стороне клиента.
+## Заголовки ответа
 
-- [Access-Control-Allow-Headers (для заголовков запроса)](https://developer.mozilla.org/ru/docs/Web/HTTP/Headers/Access-Control-Allow-Headers)
-- [Access-Control-Expose-Headers (для заголовков ответа)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers)
+| Задача | Заголовки |
+| --- | --- |
+| Перенаправить или перезагрузить страницу | [HX-Location](/reference/headers/hx-location), [HX-Redirect](/reference/headers/hx-redirect), [HX-Refresh](/reference/headers/hx-refresh) |
+| Изменить историю браузера | [HX-Push-Url](/reference/headers/hx-push-url), [HX-Replace-Url](/reference/headers/hx-replace-url) |
+| Переопределить цель, стратегию замены или выбор фрагмента | [HX-Retarget](/reference/headers/hx-retarget), [HX-Reswap](/reference/headers/hx-reswap), [HX-Reselect](/reference/headers/hx-reselect) |
+| Отправить клиентское событие | [HX-Trigger](/reference/headers/hx-trigger) |
 
-[Посмотреть все заголовки запроса и ответа, которые реализует htmx](https://htmx.org/reference/#request_headers)
+Если сервер отвечает обычным перенаправлением `3xx` и браузер следует ему, htmx получает конечный ответ. Возвращайте управляющие заголовки в ответе, который дойдёт до htmx.
 
-### Заголовки запроса
+## Настройки отдельного запроса
 
-htmx включает в себя ряд полезных заголовков в запросах:
+Используйте [hx-config](/attributes/hx-config), например `hx-config="timeout:5s cache:no-cache"`. Режим `fetch()` задаётся глобально через `htmx.config.mode`. Значение по умолчанию — `same-origin`. При работе с другим источником также нужны соответствующие [настройки CORS](/security#запросы-к-другому-источнику) на сервере.
 
-| Заголовок                  | Описание                                                                                     |
-|----------------------------|----------------------------------------------------------------------------------------------|
-| `HX-Boosted`               | указывает, что запрос выполнен через элемент с использованием [hx-boost](/attributes/hx-boost/) |
-| `HX-Current-URL`           | текущий URL браузера                                                                        |
-| `HX-History-Restore-Request` | "true", если запрос предназначен для восстановления истории после пропуска в локальном кэше истории |
-| `HX-Prompt`                | ответ пользователя на [hx-prompt](/attributes/hx-prompt/)                                   |
-| `HX-Request`               | всегда "true"                                                                               |
-| `HX-Target`                | `id` целевого элемента, если он существует                                                  |
-| `HX-Trigger-Name`          | `name` триггерного элемента, если он существует                                             |
-| `HX-Trigger`               | `id` триггерного элемента, если он существует                                              |
+## Порядок операций запроса
 
-### Заголовки ответа
-
-htmx поддерживает некоторые специфические для htmx заголовки ответа:
-
-* [`HX-Location`](https://htmx.org/headers/hx-location/) - позволяет выполнить клиентский редирект без полной перезагрузки страницы.
-* [`HX-Push-Url`](https://htmx.org/headers/hx-push-url/) - добавляет новый URL в стек истории.
-* [`HX-Redirect`](https://htmx.org/headers/hx-redirect/) - может быть использован для выполнения клиентского редиректа на новое местоположение.
-* `HX-Refresh` - если установлено в `true`, клиентская сторона выполнит полное обновление страницы.
-* [`HX-Replace-Url`](https://htmx.org/headers/hx-replace-url/) - заменяет текущий URL в адресной строке.
-* `HX-Reswap` - позволяет указать, как будет выполнена замена ответа. См. [hx-swap](/attributes/hx-swap/) для возможных значений.
-* `HX-Retarget` - CSS-селектор, который обновляет цель обновления содержимого на другой элемент на странице.
-* `HX-Reselect` - CSS-селектор, который позволяет выбрать, какая часть ответа будет использована для замены. Переопределяет существующий [`hx-select`](/attributes/hx-select/) на триггерном элементе.
-* [`HX-Trigger`](https://htmx.org/headers/hx-trigger/) - позволяет вызывать клиентские события.
-* [`HX-Trigger-After-Settle`](https://htmx.org/headers/hx-trigger/) - позволяет вызывать клиентские события после этапа завершения.
-* [`HX-Trigger-After-Swap`](https://htmx.org/headers/hx-trigger/) - позволяет вызывать клиентские события после этапа замены.
-
-Для получения дополнительной информации о заголовках `HX-Trigger` смотрите [Заголовки ответа HX-Trigger](https://htmx.org/headers/hx-trigger/).
-
-Отправка формы через htmx имеет преимущество в том, что больше не требуется использовать [шаблон Post/Redirect/Get](https://ru.wikipedia.org/wiki/Post/Redirect/Get). После успешной обработки POST-запроса на сервере вам не нужно возвращать [HTTP 302 (Redirect)](https://en.wikipedia.org/wiki/HTTP_302). Вы можете напрямую вернуть новый HTML-фрагмент.
-
-Также вышеуказанные заголовки ответа не передаются htmx для обработки с кодами ответа 3xx Redirect, такими как [HTTP 302 (Redirect)](https://en.wikipedia.org/wiki/HTTP_302). Вместо этого браузер перехватит редирект внутренне и вернет заголовки и ответ с перенаправленного URL. Где это возможно, используйте альтернативные коды ответа, такие как 200, чтобы позволить возвращать эти заголовки ответа.
-
-### Порядок операций запроса
-
-Порядок операций запроса htmx:
-
-* Элемент срабатывает и начинает запрос
-  * Значения собираются для запроса
-  * К соответствующим элементам применяется класс `htmx-request`
-  * Запрос затем отправляется асинхронно через AJAX
-    * После получения ответа целевой элемент помечается классом `htmx-swapping`
-    * Применяется необязательная задержка замены (см. атрибут [hx-swap](/attributes/hx-swap/))
-    * Выполняется фактическая замена содержимого
-        * класс `htmx-swapping` удаляется с целевого элемента
-        * класс `htmx-added` добавляется к каждому новому фрагменту содержимого
-        * класс `htmx-settling` применяется к целевому элементу
-        * Выполняется задержка `settling` (по умолчанию: `20 мс`)
-        * DOM стабилизируется
-        * класс `htmx-settling` удаляется с целевого элемента
-        * класс `htmx-added` удаляется с каждого нового фрагмента содержимого
-
-Вы можете использовать классы `htmx-swapping` и `htmx-settling` для создания [CSS-переходов](https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions/Using_CSS_transitions) между страницами.
+Перед отправкой срабатывают `htmx:config:request` и `htmx:before:request`. После получения заголовков и до чтения тела возникает `htmx:before:response`, после чтения тела — `htmx:after:request`. Вставка и стабилизация DOM вызывают [события замены](/events). Окончание жизненного цикла, включая сбой, обозначает `htmx:finally:request`.

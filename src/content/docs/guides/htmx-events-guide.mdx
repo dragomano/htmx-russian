@@ -1,0 +1,27 @@
+---
+title: "Руководство по событиям"
+origin: https://four.htmx.org/docs/htmx-events-guide
+---
+
+События htmx описывают жизненный цикл через имена вида `htmx:фаза:операция`. Обработчики можно зарегистрировать через `addEventListener()`, [htmx.on()](/api/on) или [hx-on](/attributes/hx-on).
+
+## Жизненный цикл запроса
+
+1. `htmx:config:request` даёт доступ к `FormData` и настройкам до отправки.
+2. `htmx:before:request` срабатывает перед `fetch()`.
+3. `htmx:before:response` срабатывает при получении объекта `Response`, до чтения тела.
+4. `htmx:after:request` даёт доступ к прочитанному тексту. Ошибки HTTP вызывают `htmx:response:error`.
+5. `htmx:finally:request` обозначает окончание запроса, включая ошибку или отмену.
+
+## Жизненный цикл замены
+
+`htmx:before:swap` позволяет проверить подготовленные задачи и отменить обновление. После вставки новых узлов происходят фазы стабилизации. По завершении замены htmx отправляет `htmx:after:swap`. Внеплановые замены и частичные обновления входят в общий цикл замены.
+
+```js
+document.body.addEventListener('htmx:before:swap', (event) => {
+  const { tasks } = event.detail;
+  console.debug('Подготовленные замены', tasks);
+});
+```
+
+В [справочнике событий](/reference/events) описаны поля и моменты вызова. Для вывода событий в консоль установите `htmx.config.logAll = true`.

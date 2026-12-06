@@ -1,30 +1,13 @@
 ---
-title: Метод htmx.removeClass()
-description: Описание метода htmx.removeClass() в htmx
-origin: https://htmx.org/api/#removeClass
+title: "htmx.removeClass() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.removeClass()
+  hidden: true
 ---
 
-Удаляет класс у заданного элемента.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Используйте `element.classList.remove()`.
+:::
 
-## Параметры
-
-* `elt` — элемент, у которого нужно удалить класс
-* `class` — класс для удаления
-
-или
-
-* `elt` — элемент, у которого нужно удалить класс
-* `class` — класс для удаления
-* `delay` — задержка (в миллисекундах) перед удалением класса
-
-## Пример
-
-```js
-// удаляем .myClass у элемента my-div
-htmx.removeClass(htmx.find("#my-div"), "myClass");
-
-// удаляем .myClass у элемента my-div через 6 секунд
-htmx.removeClass(htmx.find("#my-div"), "myClass", 6000);
-```
+[Руководство по переходу](/migration).

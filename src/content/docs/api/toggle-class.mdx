@@ -1,21 +1,13 @@
 ---
-title: Метод htmx.toggleClass()
-description: Описание метода htmx.toggleClass() в htmx
-origin: https://htmx.org/api/#toggleClass
+title: "htmx.toggleClass() в htmx 2"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4#javascript-api
+topic: api
 sidebar:
-  label: htmx.toggleClass()
+  hidden: true
 ---
 
-Переключает указанный класс у элемента.
+:::note[Переход с htmx 2]
+Метод удалён из публичного API htmx 4. Используйте `element.classList.toggle()`.
+:::
 
-## Параметры
-
-* `elt` — элемент, у которого нужно переключить класс
-* `class` — класс для переключения
-
-## Пример
-
-```js
-// переключаем класс selected у элемента с id tab2
-htmx.toggleClass(htmx.find("#tab2"), "selected");
-```
+[Руководство по переходу](/migration).

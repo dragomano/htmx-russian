@@ -1,0 +1,64 @@
+---
+title: "Переход с htmx 2.x на 4.x"
+origin: https://four.htmx.org/docs/whats-new-in-htmx-4
+---
+
+## Подготовка
+
+1. Проверьте шаблоны и JavaScript с помощью Upgrade Checker. Добавьте расширения файлов, которые использует ваш проект, через `--ext`.
+2. Сначала переименуйте старый `hx-disable` в `hx-ignore`. Затем замените `hx-disabled-elt` на `hx-disable`.
+3. [Подключите htmx 4](/installing) и совместимые с ним [расширения](/extensions). Проверьте формы, обработку ошибок, историю браузера и обновления нескольких областей за один запрос.
+
+```sh
+npx --package=htmx.org@4.0.2 -- upgrade-check ./path/to/project
+npx --package=htmx.org@4.0.2 -- upgrade-check --ext .vue ./path/to/project
+```
+
+Для запуска сканера нужен Python 3. Сканер проверяет, среди прочего, HTML, PHP, JavaScript, TypeScript, Jinja, ERB и Handlebars. В отчёте указаны файлы и номера строк. Если на Windows вывод завершается ошибкой кодировки, задайте `$env:PYTHONIOENCODING = 'utf-8'` в PowerShell и повторите команду. Проверьте также поведение запросов и ответов в браузере.
+
+## Изменения поведения
+
+| Что проверить | Как работает в htmx 4 |
+| --- | --- |
+| [Наследование](/inheritance) | Укажите `:inherited` на родительском атрибуте, например `hx-target:inherited="#result"`. |
+| [Ответы с ошибками](/requests#коды-ответов) | Ответы 4xx и 5xx могут обновлять DOM. По умолчанию замена пропускается для 204 и 304. Направьте ошибки в отдельную область с помощью `hx-status`. |
+| [История](/history) | При переходе назад или вперёд htmx запрашивает страницу с сервера. Каждый URL в истории должен открываться напрямую. Для локальных снимков есть [hx-history-cache](/extensions/hx-history-cache). |
+| [DELETE](/attributes/hx-delete) | Кнопка больше не включает поля окружающей формы автоматически. При необходимости добавьте `hx-include="closest form"`. |
+| [Внеплановые замены](/ajax/oob-swaps) | Основная замена выполняется первой. Следом htmx планирует внеплановые замены и обновления `<hx-partial>`. Учитывайте задержки и избегайте зависимостей между этими заменами. |
+| [Триггеры](/attributes/hx-trigger) | Перенесите `queue:all` в `hx-sync="this:queue all"`. Селекторы с пробелами и запятыми в `from:` и `target:` заключайте в одинарные кавычки. Если для остановки опроса сервер возвращал `286`, возвращайте разметку без триггера опроса. |
+| Транспорт и тайм-аут | Запросы используют `fetch()`. Тайм-аут по умолчанию — 60 секунд. Настройте его глобально через `defaultTimeout` или для одного запроса через `hx-config`. |
+
+На время поэтапного перехода можно вернуть прежнее наследование, пропуск замены при ошибках и отсутствие тайм-аута.
+
+```html wrap
+<meta name="htmx-config"
+      content='{"implicitInheritance":true,"noSwap":[204,304,"4xx","5xx"],"defaultTimeout":0}'>
+```
+
+## Атрибуты и настройки
+
+| htmx 2 | Что использовать в htmx 4 |
+| --- | --- |
+| `hx-disable` | [hx-ignore](/attributes/hx-ignore) исключает поддерево из обработки. Выполните это переименование первым. |
+| `hx-disabled-elt` | [hx-disable](/attributes/hx-disable) отключает элементы управления на время запроса. |
+| `hx-inherit`, `hx-disinherit` | Явное [наследование](/inheritance) через `:inherited` и переопределение атрибутов в дочерней разметке. |
+| `hx-request` | [hx-config](/attributes/hx-config). Сверьте параметры с `fetch()`. |
+| `hx-vars` | [hx-vals](/attributes/hx-vals) с префиксом `js:`. |
+| `hx-params` | [htmx:config:request](/reference/events/htmx-config-request). Изменяйте `event.detail.ctx.request.body` до кодирования запроса. |
+| `hx-ext` | Подключите скрипт расширения после htmx. Для своих расширений используйте [htmx.registerExtension()](/api/register-extension). |
+| `hx-prompt` | Подключите расширение [hx-prompt](/extensions/hx-prompt). |
+| `hx-history` | В ядре нет локальных снимков истории. Проверьте настройки [hx-history-cache](/extensions/hx-history-cache), если подключили его. |
+| `defaultSwapStyle`, `globalViewTransitions`, `historyEnabled`, `timeout` | `defaultSwap`, `transitions`, `history`, `defaultTimeout`. |
+| `selfRequestsOnly`, `withCredentials` | `htmx.config.mode` и `hx-config="credentials:include"` с учётом правил CORS. |
+| `responseHandling` | `noSwap` для глобального списка кодов и `hx-status` для отдельных ответов. |
+
+## Заголовки и JavaScript
+
+- В серверном коде используйте `HX-Source` вместо входящих `HX-Trigger` и `HX-Trigger-Name`. `HX-Source` и `HX-Target` теперь передают значения в формате `tag#id`. Для выбора HTML-фрагмента или полной страницы проверяйте `HX-Request-Type`. Ответный `HX-Trigger` продолжает отправлять события клиенту.
+- Перенесите `HX-Trigger-After-Swap` и `HX-Trigger-After-Settle` на [HX-Trigger](/reference/headers/hx-trigger), который срабатывает после замены. Если нужна конкретная фаза, подпишитесь на событие в JavaScript.
+- Замените `htmx:configRequest` на `htmx:config:request`, `htmx:beforeRequest` на `htmx:before:request`, `htmx:afterRequest` на `htmx:after:request`, `htmx:beforeSwap` на `htmx:before:swap`, `htmx:afterSwap` на `htmx:after:swap` и `htmx:afterSettle` на `htmx:after:settle`.
+- Для получения нативного `Response` используйте `event.detail.ctx.response.raw`. Для ошибок HTTP слушайте `htmx:response:error`, для исключений запроса и замены — `htmx:error`. Для действий в конце запроса используйте `htmx:finally:request`.
+- Замените вспомогательные методы работы с DOM нативными `closest()`, `classList`, `remove()` и `removeEventListener()`. Для вывода всех событий установите `htmx.config.logAll = true`.
+- Перенесите расширения с `defineExtension()` и `onEvent` на [хуки htmx 4](/guides/extension-htmx-4-migration-guide).
+
+[Полный список несовместимых изменений, переименований и новых возможностей](https://four.htmx.org/docs/whats-new-in-htmx-4).

@@ -1,0 +1,24 @@
+---
+title: "hx-ptag"
+origin: https://four.htmx.org/extensions/hx-ptag
+description: "Пропуск неизменившихся ответов при опросе"
+---
+
+## Подключение
+
+Загрузите скрипт после ядра htmx той же версии.
+
+```html wrap
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-ptag.js"></script>
+```
+
+## Использование
+
+Сервер возвращает версию фрагмента в заголовке `HX-PTag`. Расширение запоминает её для элемента-источника и отправляет при следующем запросе этого элемента.
+
+```html
+<div hx-get="/status" hx-trigger="every 3s" hx-ptag="v42"></div>
+```
+
+Сервер сравнивает полученный `HX-PTag` с актуальной версией. Если HTML не изменился, можно вернуть `304` без тела. Иначе верните новый HTML и новый `HX-PTag`. Это подходит для [периодического опроса](/patterns/polling).

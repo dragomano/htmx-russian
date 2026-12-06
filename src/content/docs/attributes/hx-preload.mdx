@@ -1,0 +1,12 @@
+---
+title: "hx-preload"
+origin: https://four.htmx.org/reference/attributes/hx-preload
+---
+
+Атрибут расширения [hx-preload](/extensions/hx-preload) загружает ответ заранее, например при наведении на ссылку. Когда запрос сработает, htmx сможет использовать подготовленный ответ.
+
+```html
+<a href="/catalog" hx-boost="true" hx-preload="mouseover">Каталог</a>
+```
+
+Для сенсорных устройств можно выбрать `touchstart`. Подключите скрипт расширения после ядра htmx.
